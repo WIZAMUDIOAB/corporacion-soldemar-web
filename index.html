@@ -68,6 +68,49 @@
       background: #F5A623;
     }
 
+    /* Profundidad y texturas industriales */
+    .bg-dot-matrix {
+      background-image: radial-gradient(rgba(245, 166, 35, 0.085) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .bg-ambient-nosotros {
+      background-image:
+        radial-gradient(ellipse 60% 55% at 80% 25%, rgba(245, 166, 35, 0.08), transparent 65%),
+        radial-gradient(ellipse 55% 50% at 15% 80%, rgba(29, 84, 54, 0.28), transparent 70%);
+    }
+
+    .bg-ambient-producto {
+      background-image:
+        radial-gradient(ellipse 65% 45% at 50% 8%, rgba(245, 166, 35, 0.1), transparent 68%);
+    }
+
+    .bg-ambient-contacto {
+      background-image:
+        radial-gradient(ellipse 55% 50% at 18% 35%, rgba(245, 166, 35, 0.08), transparent 68%);
+    }
+
+    /* Resplandor dorado en tarjetas de producto */
+    .product-card {
+      transition:
+        transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 220ms ease,
+        box-shadow 260ms ease;
+    }
+    .product-card:hover {
+      border-color: rgba(245, 166, 35, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(245, 166, 35, 0.35),
+        0 18px 40px -12px rgba(0, 0, 0, 0.65),
+        0 0 28px -4px rgba(245, 166, 35, 0.24);
+    }
+
+    /* Marca de agua industrial EXPORT */
+    .watermark-export {
+      -webkit-text-stroke: 1.5px rgba(245, 166, 35, 0.18);
+      color: rgba(246, 248, 246, 0.045);
+    }
+
     /* Animaciones GPU para carga inicial del Hero */
     @keyframes heroRise {
       from {
@@ -522,99 +565,180 @@
       </div>
     </section>
 
-    <!-- ==================== FASE 2 · SECCIÓN 1: NOSOTROS ==================== -->
+    <!-- ==================== FASE 2.5 · SECCIÓN 1: NOSOTROS ==================== -->
     <section
       id="nosotros"
-      class="relative bg-brand-dark py-24 sm:py-28 lg:py-36 scroll-mt-20"
+      class="relative bg-brand-dark bg-dot-matrix py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
     >
-      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <!-- Columna izquierda: Nuestra Historia -->
-          <div class="lg:col-span-7" data-reveal>
-            <h2
-              data-i18n="about.title"
-              class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
-            >
-              NUESTRA HISTORIA
-            </h2>
+      <!-- Degradado radial ambiental sutil -->
+      <div aria-hidden="true" class="bg-ambient-nosotros absolute inset-0 pointer-events-none"></div>
 
-            <p
-              data-i18n="about.body"
-              class="mt-7 max-w-[60ch] font-sans text-base sm:text-lg leading-[1.75] text-brand-muted font-normal"
-            >
-              Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.
-            </p>
+      <!-- Estadística gigante en Oswald en el fondo -->
+      <div
+        aria-hidden="true"
+        class="absolute top-4 right-4 lg:right-12 font-display font-bold uppercase leading-[1.05] text-[clamp(6.5rem,17vw,15rem)] text-white/[0.04] select-none pointer-events-none"
+      >
+        2022
+      </div>
 
-            <div aria-hidden="true" class="mt-8 w-14 h-[3px] bg-brand-gold"></div>
+      <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
+          <!-- Columna izquierda: Imagen real de campo de paltas + estadísticas -->
+          <div class="lg:col-span-6 relative" data-reveal>
+            <div class="relative overflow-hidden rounded-[2px] border border-white/15 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6] lg:max-h-[620px] shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+              <img
+                src="https://images.unsplash.com/photo-1681567846249-5b1066dbf5f2?auto=format&fit=crop&w=1400&q=85"
+                alt="Plantación de paltas frescas en los valles de exportación de Corporación SOLDERMAR"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-brand-abyss/90 via-brand-abyss/25 to-transparent pointer-events-none"
+              ></div>
+
+              <!-- Estadísticas impactantes sobre la fotografía -->
+              <div class="absolute bottom-5 left-5 right-5 sm:right-auto flex flex-wrap gap-6 bg-brand-abyss/90 backdrop-blur-sm border-l-[3px] border-brand-gold px-6 py-4 rounded-[2px]">
+                <div>
+                  <div class="font-display font-bold text-4xl sm:text-5xl text-brand-gold leading-none">
+                    60+
+                  </div>
+                  <div
+                    data-i18n="about.stat1Label"
+                    class="mt-1 font-sans text-xs sm:text-sm font-medium text-brand-muted"
+                  >
+                    Contenedores / Semana
+                  </div>
+                </div>
+                <div class="pl-6 border-l border-white/15">
+                  <div class="font-display font-bold text-4xl sm:text-5xl text-brand-ink leading-none">
+                    2022
+                  </div>
+                  <div
+                    data-i18n="about.stat2Label"
+                    class="mt-1 font-sans text-xs sm:text-sm font-medium text-brand-muted"
+                  >
+                    Desde 2022
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Columna derecha: Bloque destacado Nuestra Misión -->
-          <div class="lg:col-span-5" data-reveal style="transition-delay: 80ms">
-            <div class="bg-brand-surface border-2 border-brand-gold rounded-[2px] p-8 sm:p-10 lg:p-12">
-              <h3
-                data-i18n="about.missionTitle"
-                class="font-display font-bold uppercase text-brand-gold tracking-[-0.01em] leading-[1.02] text-[clamp(1.75rem,2.8vw,2.25rem)]"
+          <!-- Columna derecha: Panel superpuesto de Historia + Misión -->
+          <div class="lg:col-span-6 lg:-ml-14 relative z-10" data-reveal style="transition-delay: 80ms">
+            <div class="bg-brand-dark/95 backdrop-blur-sm border border-white/12 rounded-[2px] p-7 sm:p-10 lg:p-12 shadow-[0_28px_64px_rgba(0,0,0,0.6)]">
+              <h2
+                data-i18n="about.title"
+                class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
               >
-                NUESTRA MISIÓN
-              </h3>
+                NUESTRA HISTORIA
+              </h2>
 
               <p
-                data-i18n="about.missionBody"
-                class="mt-5 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.7] text-brand-ink font-normal"
+                data-i18n="about.body"
+                class="mt-6 max-w-[60ch] font-sans text-base sm:text-lg leading-[1.75] text-brand-muted font-normal"
               >
-                Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.
+                Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.
               </p>
+
+              <!-- Bloque destacado Nuestra Misión -->
+              <div class="mt-8 bg-brand-surface border-2 border-brand-gold rounded-[2px] p-6 sm:p-8">
+                <h3
+                  data-i18n="about.missionTitle"
+                  class="font-display font-bold uppercase text-brand-gold tracking-[-0.01em] leading-[1.02] text-[clamp(1.6rem,2.6vw,2.1rem)]"
+                >
+                  NUESTRA MISIÓN
+                </h3>
+
+                <p
+                  data-i18n="about.missionBody"
+                  class="mt-4 font-sans text-base sm:text-lg leading-[1.7] text-brand-ink font-normal"
+                >
+                  Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FASE 2 · SECCIÓN 2: PRODUCTO ==================== -->
+    <!-- ==================== FASE 2.5 · SECCIÓN 2: PRODUCTO ==================== -->
     <section
       id="producto"
-      class="relative bg-brand-surface py-24 sm:py-28 lg:py-36 scroll-mt-20"
+      class="relative bg-brand-surface bg-dot-matrix py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
     >
-      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
-        <!-- Encabezado centrado -->
-        <div class="max-w-2xl mx-auto text-center" data-reveal>
+      <!-- Degradado radial ambiental sutil -->
+      <div aria-hidden="true" class="bg-ambient-producto absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <!-- Encabezado centrado con hoja de palta en marca de agua -->
+        <div class="relative max-w-2xl mx-auto text-center py-6" data-reveal>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 200 260"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-72 sm:h-72 pointer-events-none select-none opacity-[0.14]"
+          >
+            <path
+              d="M100 16C136 48 164 104 156 164C150 206 124 232 100 244C76 232 50 206 44 164C36 104 64 48 100 16Z"
+              fill="#1c4a31"
+              stroke="#F5A623"
+              stroke-width="2"
+            />
+            <path d="M100 22V250" stroke="#F5A623" stroke-width="2" stroke-linecap="round" />
+            <path d="M100 72L134 54" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 108L142 86" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 146L144 124" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 184L134 166" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 72L66 54" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 108L58 86" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 146L56 124" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M100 184L66 166" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+
           <h2
             data-i18n="product.title"
-            class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+            class="relative z-10 font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
           >
             NUESTRA PALTA
           </h2>
 
           <p
             data-i18n="product.subtitle"
-            class="mt-4 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.6] text-brand-muted font-normal"
+            class="relative z-10 mt-4 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.6] text-brand-muted font-normal"
           >
             Calidad y volumen garantizado para los mercados más exigentes.
           </p>
         </div>
 
-        <!-- Grid de tarjetas (3 columnas en escritorio, 1 en móvil) -->
-        <div class="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Grid de tarjetas con ícono circular dorado y glow hover -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Tarjeta 1: Variedades -->
           <article
             data-reveal
             style="transition-delay: 0ms"
-            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            class="product-card group relative bg-brand-dark/95 border border-white/15 rounded-[2px] p-8 flex flex-col hover:-translate-y-1"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F5A623"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2.5C8.5 2.5 5.5 8.5 5.5 14a6.5 6.5 0 0 0 13 0c0-5.5-3-11.5-6.5-11.5Z" />
-              <circle cx="12" cy="14.5" r="2.75" />
-            </svg>
+            <div class="w-16 h-16 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center group-hover:bg-brand-gold/20 group-hover:border-brand-gold/75 transition-all duration-200">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F5A623"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2.5C8.5 2.5 5.5 8.5 5.5 14a6.5 6.5 0 0 0 13 0c0-5.5-3-11.5-6.5-11.5Z" />
+                <circle cx="12" cy="14.5" r="2.75" />
+              </svg>
+            </div>
             <h3
               data-i18n="product.card1Title"
               class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
@@ -633,26 +757,28 @@
           <article
             data-reveal
             style="transition-delay: 60ms"
-            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            class="product-card group relative bg-brand-dark/95 border border-white/15 rounded-[2px] p-8 flex flex-col hover:-translate-y-1"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F5A623"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 7h18v10H3z" />
-              <path d="M7 7v4" />
-              <path d="M11 7v2.5" />
-              <path d="M15 7v4" />
-              <path d="M19 7v2.5" />
-              <circle cx="12" cy="14" r="1.25" />
-            </svg>
+            <div class="w-16 h-16 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center group-hover:bg-brand-gold/20 group-hover:border-brand-gold/75 transition-all duration-200">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F5A623"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7h18v10H3z" />
+                <path d="M7 7v4" />
+                <path d="M11 7v2.5" />
+                <path d="M15 7v4" />
+                <path d="M19 7v2.5" />
+                <circle cx="12" cy="14" r="1.25" />
+              </svg>
+            </div>
             <h3
               data-i18n="product.card2Title"
               class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
@@ -671,25 +797,27 @@
           <article
             data-reveal
             style="transition-delay: 120ms"
-            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            class="product-card group relative bg-brand-dark/95 border border-white/15 rounded-[2px] p-8 flex flex-col hover:-translate-y-1"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F5A623"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="4.5" width="18" height="16.5" rx="1.5" />
-              <path d="M3 9.5h18" />
-              <path d="M8 2.5v4" />
-              <path d="M16 2.5v4" />
-              <path d="M9 15l2 2 4-4" />
-            </svg>
+            <div class="w-16 h-16 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center group-hover:bg-brand-gold/20 group-hover:border-brand-gold/75 transition-all duration-200">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F5A623"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4.5" width="18" height="16.5" rx="1.5" />
+                <path d="M3 9.5h18" />
+                <path d="M8 2.5v4" />
+                <path d="M16 2.5v4" />
+                <path d="M9 15l2 2 4-4" />
+              </svg>
+            </div>
             <h3
               data-i18n="product.card3Title"
               class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
@@ -708,22 +836,24 @@
           <article
             data-reveal
             style="transition-delay: 180ms"
-            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            class="product-card group relative bg-brand-dark/95 border border-white/15 rounded-[2px] p-8 flex flex-col hover:-translate-y-1"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F5A623"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 21s-6-5.2-6-10.2a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z" />
-              <circle cx="12" cy="10.5" r="2.25" />
-            </svg>
+            <div class="w-16 h-16 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center group-hover:bg-brand-gold/20 group-hover:border-brand-gold/75 transition-all duration-200">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F5A623"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-6-5.2-6-10.2a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z" />
+                <circle cx="12" cy="10.5" r="2.25" />
+              </svg>
+            </div>
             <h3
               data-i18n="product.card4Title"
               class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
@@ -742,24 +872,26 @@
           <article
             data-reveal
             style="transition-delay: 240ms"
-            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            class="product-card group relative bg-brand-dark/95 border border-white/15 rounded-[2px] p-8 flex flex-col hover:-translate-y-1"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F5A623"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 8.5L12 3.5L3 8.5v7l9 5 9-5v-7Z" />
-              <path d="M3 8.5l9 5 9-5" />
-              <path d="M12 13.5v7" />
-              <path d="M7.5 6l9 5" />
-            </svg>
+            <div class="w-16 h-16 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center group-hover:bg-brand-gold/20 group-hover:border-brand-gold/75 transition-all duration-200">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F5A623"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 8.5L12 3.5L3 8.5v7l9 5 9-5v-7Z" />
+                <path d="M3 8.5l9 5 9-5" />
+                <path d="M12 13.5v7" />
+                <path d="M7.5 6l9 5" />
+              </svg>
+            </div>
             <h3
               data-i18n="product.card5Title"
               class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
@@ -778,26 +910,28 @@
           <article
             data-reveal
             style="transition-delay: 300ms"
-            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+            class="product-card group relative bg-brand-dark/95 border border-white/15 rounded-[2px] p-8 flex flex-col hover:-translate-y-1"
           >
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#F5A623"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2.5" y="6" width="19" height="12" rx="1" />
-              <path d="M7 9.5v5" />
-              <path d="M10.5 9.5v5" />
-              <path d="M14 9.5v5" />
-              <path d="M17.5 9.5v5" />
-              <path d="M2.5 18h19" />
-            </svg>
+            <div class="w-16 h-16 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center group-hover:bg-brand-gold/20 group-hover:border-brand-gold/75 transition-all duration-200">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F5A623"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2.5" y="6" width="19" height="12" rx="1" />
+                <path d="M7 9.5v5" />
+                <path d="M10.5 9.5v5" />
+                <path d="M14 9.5v5" />
+                <path d="M17.5 9.5v5" />
+                <path d="M2.5 18h19" />
+              </svg>
+            </div>
             <h3
               data-i18n="product.card6Title"
               class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
@@ -839,8 +973,549 @@
       </div>
     </section>
 
-    <!-- FASE 3+: Secciones Logística y Contacto -->
+    <!-- ==================== FASE 3 · SECCIÓN 3: LOGÍSTICA Y EXPORTACIÓN ==================== -->
+    <section
+      id="logistica"
+      class="relative bg-brand-dark py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
+    >
+      <!-- Fondo fotográfico marítimo industrial -->
+      <img
+        src="https://images.unsplash.com/photo-1769837496184-32831581c55a?auto=format&fit=crop&w=1920&q=85"
+        alt="Puerto marítimo internacional con buque portacontenedores y grúas de carga"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
+
+      <!-- Overlays verde muy oscuro para estética naviera y contraste -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-[#0a1c12]/80 pointer-events-none"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-b from-[#0a1c12] via-[#0a1c12]/65 to-[#0a1c12] pointer-events-none"
+      ></div>
+
+      <!-- Texto flotante gigante EXPORT en el fondo -->
+      <div
+        aria-hidden="true"
+        class="watermark-export absolute inset-x-0 top-10 sm:top-14 text-center font-display font-bold uppercase text-[clamp(5.25rem,18vw,16rem)] leading-none tracking-[0.08em] select-none pointer-events-none whitespace-nowrap"
+      >
+        EXPORT
+      </div>
+
+      <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <!-- Encabezado centrado -->
+        <div class="max-w-2xl mx-auto text-center" data-reveal>
+          <h2
+            data-i18n="logistics.title"
+            class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.5rem,5vw,4rem)]"
+          >
+            LOGÍSTICA GLOBAL
+          </h2>
+          <p
+            data-i18n="logistics.subtitle"
+            class="mt-4 font-sans text-base sm:text-lg text-brand-muted leading-[1.6]"
+          >
+            Operaciones portuarias y cadena de frío continua hacia los principales mercados internacionales.
+          </p>
+        </div>
+
+        <!-- Dos bloques: Tarjetas de datos (izq.) + Línea de tiempo / Rutas (der.) -->
+        <div class="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <!-- Bloque Izquierdo: Tarjetas de datos -->
+          <div class="lg:col-span-5 flex flex-col gap-5" data-reveal>
+            <!-- Dato 1: Puertos de Salida -->
+            <div class="bg-brand-abyss/85 backdrop-blur-sm border border-white/15 hover:border-brand-gold/75 rounded-[2px] p-6 sm:p-7 flex items-center gap-5 transition-colors duration-200 flex-1">
+              <div class="w-14 h-14 shrink-0 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#F5A623"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="5" r="2.25" />
+                  <path d="M12 7.25V20" />
+                  <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+                  <path d="M8.5 11.5h7" />
+                </svg>
+              </div>
+              <div>
+                <div
+                  data-i18n="logistics.portLabel"
+                  class="text-xs sm:text-sm font-medium uppercase tracking-wider text-brand-gold"
+                >
+                  Puertos de Salida
+                </div>
+                <div
+                  data-i18n="logistics.portValue"
+                  class="mt-1 font-display font-bold uppercase text-2xl sm:text-[1.75rem] text-brand-ink leading-tight"
+                >
+                  Callao y Chancay
+                </div>
+              </div>
+            </div>
+
+            <!-- Dato 2: Incoterm -->
+            <div class="bg-brand-abyss/85 backdrop-blur-sm border border-white/15 hover:border-brand-gold/75 rounded-[2px] p-6 sm:p-7 flex items-center gap-5 transition-colors duration-200 flex-1">
+              <div class="w-14 h-14 shrink-0 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#F5A623"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5L14 2.5Z" />
+                  <path d="M14 2.5V7.5H19" />
+                  <path d="M8.5 13h7" />
+                  <path d="M8.5 16.5h5" />
+                </svg>
+              </div>
+              <div>
+                <div
+                  data-i18n="logistics.incotermLabel"
+                  class="text-xs sm:text-sm font-medium uppercase tracking-wider text-brand-gold"
+                >
+                  Incoterm
+                </div>
+                <div
+                  data-i18n="logistics.incotermValue"
+                  class="mt-1 font-display font-bold uppercase text-2xl sm:text-[1.75rem] text-brand-ink leading-tight"
+                >
+                  FOB
+                </div>
+                <div
+                  data-i18n="logistics.incotermNote"
+                  class="mt-0.5 font-sans text-[13px] text-brand-muted"
+                >
+                  Free On Board · Embarque directo
+                </div>
+              </div>
+            </div>
+
+            <!-- Dato 3: Contenedores -->
+            <div class="bg-brand-abyss/85 backdrop-blur-sm border border-white/15 hover:border-brand-gold/75 rounded-[2px] p-6 sm:p-7 flex items-center gap-5 transition-colors duration-200 flex-1">
+              <div class="w-14 h-14 shrink-0 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#F5A623"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2.5" y="6" width="19" height="12" rx="1" />
+                  <path d="M7.5 9.5v5" />
+                  <path d="M12 9.5v5" />
+                  <path d="M16.5 9.5v5" />
+                  <path d="M2.5 18h19" />
+                </svg>
+              </div>
+              <div>
+                <div
+                  data-i18n="logistics.containerLabel"
+                  class="text-xs sm:text-sm font-medium uppercase tracking-wider text-brand-gold"
+                >
+                  Contenedores
+                </div>
+                <div
+                  data-i18n="logistics.containerValue"
+                  class="mt-1 font-display font-bold uppercase text-2xl sm:text-[1.75rem] text-brand-ink leading-tight"
+                >
+                  40 pies
+                </div>
+                <div
+                  data-i18n="logistics.containerNote"
+                  class="mt-0.5 font-sans text-[13px] text-brand-muted"
+                >
+                  Reefer · Atmósfera Controlada
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque Derecho: Línea de tiempo y Rutas Marítimas -->
+          <div class="lg:col-span-7" data-reveal style="transition-delay: 80ms">
+            <div class="h-full bg-brand-abyss/88 backdrop-blur-sm border border-white/15 rounded-[2px] p-7 sm:p-10 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <h3
+                  data-i18n="logistics.routesTitle"
+                  class="font-display font-bold uppercase text-2xl sm:text-[1.75rem] text-brand-ink tracking-[0.01em]"
+                >
+                  RUTAS MARÍTIMAS DE EXPORTACIÓN
+                </h3>
+                <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-gold">
+                  <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                  <span data-i18n="logistics.originBadge">ORIGEN: PERÚ</span>
+                </span>
+              </div>
+
+              <!-- Línea de tiempo vertical -->
+              <div class="mt-8 relative pl-8 sm:pl-10 space-y-8 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-brand-gold before:via-brand-gold/60 before:to-brand-gold/25">
+                <!-- Hito 0: Origen -->
+                <div class="relative">
+                  <span
+                    aria-hidden="true"
+                    class="w-5 h-5 rounded-full bg-brand-gold border-4 border-brand-abyss absolute -left-8 sm:-left-10 top-0.5"
+                  ></span>
+                  <div
+                    data-i18n="logistics.originText"
+                    class="font-sans text-sm sm:text-base font-medium text-brand-ink"
+                  >
+                    Zarpe desde Perú · Puertos de Callao y Chancay
+                  </div>
+                </div>
+
+                <!-- Ruta 1: Europa -->
+                <div class="relative bg-brand-dark/80 border border-white/12 hover:border-brand-gold/60 rounded-[2px] p-5 sm:p-6 transition-colors">
+                  <span
+                    aria-hidden="true"
+                    class="w-5 h-5 rounded-full bg-brand-abyss border-2 border-brand-gold absolute -left-[41px] sm:-left-[49px] top-6"
+                  ></span>
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h4
+                      data-i18n="logistics.route1Title"
+                      class="font-display font-bold uppercase text-2xl text-brand-ink"
+                    >
+                      EUROPA
+                    </h4>
+                    <span
+                      data-i18n="logistics.route1Time"
+                      class="bg-brand-gold text-brand-dark font-display font-bold uppercase text-sm sm:text-base px-3.5 py-1 rounded-[2px]"
+                    >
+                      19 a 28 días
+                    </span>
+                  </div>
+                  <p
+                    data-i18n="logistics.route1Desc"
+                    class="mt-2.5 font-sans text-sm sm:text-[15px] text-brand-muted leading-relaxed"
+                  >
+                    Tránsito marítimo directo hacia los principales puertos europeos con monitoreo continuo de cadena de frío.
+                  </p>
+                  <div class="mt-4 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div class="h-full w-[65%] bg-brand-gold rounded-full"></div>
+                  </div>
+                </div>
+
+                <!-- Ruta 2: Asia -->
+                <div class="relative bg-brand-dark/80 border border-white/12 hover:border-brand-gold/60 rounded-[2px] p-5 sm:p-6 transition-colors">
+                  <span
+                    aria-hidden="true"
+                    class="w-5 h-5 rounded-full bg-brand-abyss border-2 border-brand-gold absolute -left-[41px] sm:-left-[49px] top-6"
+                  ></span>
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h4
+                      data-i18n="logistics.route2Title"
+                      class="font-display font-bold uppercase text-2xl text-brand-ink"
+                    >
+                      ASIA
+                    </h4>
+                    <span
+                      data-i18n="logistics.route2Time"
+                      class="bg-brand-gold text-brand-dark font-display font-bold uppercase text-sm sm:text-base px-3.5 py-1 rounded-[2px]"
+                    >
+                      40 días
+                    </span>
+                  </div>
+                  <p
+                    data-i18n="logistics.route2Desc"
+                    class="mt-2.5 font-sans text-sm sm:text-[15px] text-brand-muted leading-relaxed"
+                  >
+                    China, Japón, Tailandia: cobertura transpacífica en contenedores refrigerados de 40 pies.
+                  </p>
+                  <div class="mt-4 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div class="h-full w-[92%] bg-brand-gold rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FASE 3 · SECCIÓN 4: CONTACTO ==================== -->
+    <section
+      id="contacto"
+      class="relative bg-brand-dark bg-dot-matrix py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
+    >
+      <div aria-hidden="true" class="bg-ambient-contacto absolute inset-0 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Columna Izquierda: Canales directos -->
+          <div class="lg:col-span-5" data-reveal>
+            <h2
+              data-i18n="contact.title"
+              class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+            >
+              HABLEMOS DE NEGOCIOS
+            </h2>
+
+            <p
+              data-i18n="contact.subtitle"
+              class="mt-5 font-sans text-base sm:text-lg leading-[1.7] text-brand-muted max-w-[44ch]"
+            >
+              Coordinamos envíos de palta Hass y Fuerte por contenedor para importadores y distribuidores en Europa y Asia. Contáctanos directamente para cotizaciones y programas de campaña.
+            </p>
+
+            <!-- Botón gigante WhatsApp -->
+            <div class="mt-8">
+              <a
+                href="https://wa.me/51993513420"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group w-full sm:w-auto inline-flex items-center justify-center gap-3.5 bg-[#25D366] hover:bg-[#1ebe5d] text-[#06120c] font-bold text-base sm:text-lg px-8 py-4 rounded-[2px] transition-all duration-150 active:scale-[0.98] shadow-[0_14px_32px_-8px_rgba(37,211,102,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.84 11.84 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z" />
+                </svg>
+                <span data-i18n="contact.whatsapp">Escribir por WhatsApp</span>
+              </a>
+            </div>
+
+            <!-- Tarjetas de contacto directo: Correo y Facebook -->
+            <div class="mt-8 space-y-4">
+              <a
+                href="mailto:corporacionsoldemar@gmail.com"
+                class="group flex items-center gap-4 p-4 bg-brand-surface/75 border border-white/12 hover:border-brand-gold/70 rounded-[2px] transition-colors"
+              >
+                <div class="w-12 h-12 shrink-0 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#F5A623"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="2.5" y="4.5" width="19" height="15" rx="1.5" />
+                    <path d="M3 6.5l9 6.5 9-6.5" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div
+                    data-i18n="contact.emailLabel"
+                    class="text-xs font-medium uppercase tracking-wider text-brand-gold"
+                  >
+                    Correo Corporativo
+                  </div>
+                  <div class="mt-0.5 font-sans text-sm sm:text-base font-medium text-brand-ink group-hover:text-brand-gold transition-colors truncate">
+                    corporacionsoldemar@gmail.com
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center gap-4 p-4 bg-brand-surface/75 border border-white/12 hover:border-brand-gold/70 rounded-[2px] transition-colors"
+              >
+                <div class="w-12 h-12 shrink-0 rounded-full bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#F5A623"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </div>
+                <div>
+                  <div
+                    data-i18n="contact.socialLabel"
+                    class="text-xs font-medium uppercase tracking-wider text-brand-gold"
+                  >
+                    Redes Sociales
+                  </div>
+                  <div
+                    data-i18n="contact.facebookText"
+                    class="mt-0.5 font-sans text-sm sm:text-base font-medium text-brand-ink group-hover:text-brand-gold transition-colors"
+                  >
+                    Corporación SOLDERMAR en Facebook
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario de contacto -->
+          <div class="lg:col-span-7" data-reveal style="transition-delay: 80ms">
+            <div class="bg-brand-surface/90 border border-white/15 rounded-[2px] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              <form action="https://formspree.io/f/placeholder" method="POST" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      for="contact-name"
+                      data-i18n="contact.form.nameLabel"
+                      class="block text-sm font-medium text-brand-ink mb-2"
+                    >
+                      Nombre
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="nombre"
+                      type="text"
+                      required
+                      data-i18n-placeholder="contact.form.namePlaceholder"
+                      placeholder="Tu nombre completo"
+                      class="w-full bg-brand-dark border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-[2px] px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      for="contact-company"
+                      data-i18n="contact.form.companyLabel"
+                      class="block text-sm font-medium text-brand-ink mb-2"
+                    >
+                      Empresa
+                    </label>
+                    <input
+                      id="contact-company"
+                      name="empresa"
+                      type="text"
+                      required
+                      data-i18n-placeholder="contact.form.companyPlaceholder"
+                      placeholder="Razón social o importadora"
+                      class="w-full bg-brand-dark border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-[2px] px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      for="contact-country"
+                      data-i18n="contact.form.countryLabel"
+                      class="block text-sm font-medium text-brand-ink mb-2"
+                    >
+                      País
+                    </label>
+                    <input
+                      id="contact-country"
+                      name="pais"
+                      type="text"
+                      required
+                      data-i18n-placeholder="contact.form.countryPlaceholder"
+                      placeholder="Ej. Países Bajos, España, China"
+                      class="w-full bg-brand-dark border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-[2px] px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      for="contact-volume"
+                      data-i18n="contact.form.volumeLabel"
+                      class="block text-sm font-medium text-brand-ink mb-2"
+                    >
+                      Volumen
+                    </label>
+                    <input
+                      id="contact-volume"
+                      name="volumen"
+                      type="text"
+                      data-i18n-placeholder="contact.form.volumePlaceholder"
+                      placeholder="Ej. 2 contenedores / semana"
+                      class="w-full bg-brand-dark border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-[2px] px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="contact-message"
+                    data-i18n="contact.form.messageLabel"
+                    class="block text-sm font-medium text-brand-ink mb-2"
+                  >
+                    Mensaje
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="mensaje"
+                    rows="4"
+                    required
+                    data-i18n-placeholder="contact.form.messagePlaceholder"
+                    placeholder="Indícanos variedades (Hass/Fuerte), calibres requeridos y puerto de destino..."
+                    class="w-full bg-brand-dark border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-[2px] px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150 resize-y"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="group w-full inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-[2px] transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+                >
+                  <span data-i18n="contact.submit">Enviar Mensaje</span>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="square"
+                    aria-hidden="true"
+                    class="transition-transform duration-150 group-hover:translate-x-1"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ==================== FOOTER CORPORATIVO ==================== -->
+  <footer class="bg-brand-abyss py-8">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-brand-muted">
+      <div class="font-display font-bold uppercase tracking-[0.06em] text-lg text-brand-ink">
+        SOLDERMAR
+      </div>
+      <div data-i18n="footer.copy" class="text-center sm:text-left">
+        © 2026 Corporación SOLDERMAR. Áncash y La Libertad, Perú.
+      </div>
+      <a
+        href="#inicio"
+        data-i18n="footer.top"
+        class="text-brand-gold hover:text-brand-goldHover font-medium transition-colors"
+      >
+        Volver arriba ↑
+      </a>
+    </div>
+  </footer>
 
   <script>
     (() => {
@@ -858,6 +1533,8 @@
           'hero.subtitle':
             'Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia.',
           'hero.cta': 'Ver Productos',
+          'about.stat1Label': 'Contenedores / Semana',
+          'about.stat2Label': 'Desde 2022',
           'about.title': 'NUESTRA HISTORIA',
           'about.body':
             'Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.',
@@ -886,6 +1563,49 @@
           'product.card6Body':
             'Hasta 60 contenedores por semana durante los picos de producción.',
           'product.cta': 'Solicitar Cotización',
+          'logistics.title': 'LOGÍSTICA GLOBAL',
+          'logistics.subtitle':
+            'Operaciones portuarias y cadena de frío continua hacia los principales mercados internacionales.',
+          'logistics.portLabel': 'Puertos de Salida',
+          'logistics.portValue': 'Callao y Chancay',
+          'logistics.incotermLabel': 'Incoterm',
+          'logistics.incotermValue': 'FOB',
+          'logistics.incotermNote': 'Free On Board · Embarque directo',
+          'logistics.containerLabel': 'Contenedores',
+          'logistics.containerValue': '40 pies',
+          'logistics.containerNote': 'Reefer · Atmósfera Controlada',
+          'logistics.routesTitle': 'RUTAS MARÍTIMAS DE EXPORTACIÓN',
+          'logistics.originBadge': 'ORIGEN: PERÚ',
+          'logistics.originText': 'Zarpe desde Perú · Puertos de Callao y Chancay',
+          'logistics.route1Title': 'EUROPA',
+          'logistics.route1Time': '19 a 28 días',
+          'logistics.route1Desc':
+            'Tránsito marítimo directo hacia los principales puertos europeos con monitoreo continuo de cadena de frío.',
+          'logistics.route2Title': 'ASIA',
+          'logistics.route2Time': '40 días',
+          'logistics.route2Desc':
+            'China, Japón, Tailandia: cobertura transpacífica en contenedores refrigerados de 40 pies.',
+          'contact.title': 'HABLEMOS DE NEGOCIOS',
+          'contact.subtitle':
+            'Coordinamos envíos de palta Hass y Fuerte por contenedor para importadores y distribuidores en Europa y Asia. Contáctanos directamente para cotizaciones y programas de campaña.',
+          'contact.whatsapp': 'Escribir por WhatsApp',
+          'contact.emailLabel': 'Correo Corporativo',
+          'contact.socialLabel': 'Redes Sociales',
+          'contact.facebookText': 'Corporación SOLDERMAR en Facebook',
+          'contact.form.nameLabel': 'Nombre',
+          'contact.form.namePlaceholder': 'Tu nombre completo',
+          'contact.form.companyLabel': 'Empresa',
+          'contact.form.companyPlaceholder': 'Razón social o importadora',
+          'contact.form.countryLabel': 'País',
+          'contact.form.countryPlaceholder': 'Ej. Países Bajos, España, China',
+          'contact.form.volumeLabel': 'Volumen',
+          'contact.form.volumePlaceholder': 'Ej. 2 contenedores / semana',
+          'contact.form.messageLabel': 'Mensaje',
+          'contact.form.messagePlaceholder':
+            'Indícanos variedades (Hass/Fuerte), calibres requeridos y puerto de destino...',
+          'contact.submit': 'Enviar Mensaje',
+          'footer.copy': '© 2026 Corporación SOLDERMAR. Áncash y La Libertad, Perú.',
+          'footer.top': 'Volver arriba ↑',
         },
         en: {
           'a11y.skip': 'Skip to main content',
@@ -900,6 +1620,8 @@
           'hero.subtitle':
             'Specialists in exporting Hass and Fuerte avocados from the valleys of Áncash and La Libertad to Europe and Asia.',
           'hero.cta': 'View Products',
+          'about.stat1Label': 'Containers / Week',
+          'about.stat2Label': 'Since 2022',
           'about.title': 'OUR STORY',
           'about.body':
             'Founded in 2022, Corporación SOLDERMAR was born from a passion for Peruvian agriculture. With operations across Áncash and La Libertad, we have established ourselves as a strategic partner for supplying export-grade Hass and Fuerte avocados. Despite our young age, our team brings extensive industry experience, connecting the richness of our land directly with the most demanding markets worldwide.',
@@ -928,6 +1650,49 @@
           'product.card6Body':
             'Up to 60 containers per week during peak harvest production.',
           'product.cta': 'Request a Quote',
+          'logistics.title': 'GLOBAL LOGISTICS',
+          'logistics.subtitle':
+            'Port operations and uninterrupted cold-chain shipping to leading international markets.',
+          'logistics.portLabel': 'Departure Ports',
+          'logistics.portValue': 'Callao & Chancay',
+          'logistics.incotermLabel': 'Incoterm',
+          'logistics.incotermValue': 'FOB',
+          'logistics.incotermNote': 'Free On Board · Direct vessel loading',
+          'logistics.containerLabel': 'Containers',
+          'logistics.containerValue': '40 ft High Cube',
+          'logistics.containerNote': 'Reefer · Controlled Atmosphere',
+          'logistics.routesTitle': 'MARITIME EXPORT ROUTES',
+          'logistics.originBadge': 'ORIGIN: PERU',
+          'logistics.originText': 'Departure from Peru · Callao and Chancay Ports',
+          'logistics.route1Title': 'EUROPE',
+          'logistics.route1Time': '19 to 28 days',
+          'logistics.route1Desc':
+            'Direct maritime transit to major European ports with continuous cold-chain temperature monitoring.',
+          'logistics.route2Title': 'ASIA',
+          'logistics.route2Time': '40 days',
+          'logistics.route2Desc':
+            'China, Japan, Thailand: transpacific coverage in temperature-controlled 40-ft reefer containers.',
+          'contact.title': "LET'S DO BUSINESS",
+          'contact.subtitle':
+            'We coordinate container shipments of Hass and Fuerte avocados for importers and distributors across Europe and Asia. Contact us directly for quotes and seasonal programs.',
+          'contact.whatsapp': 'Chat on WhatsApp',
+          'contact.emailLabel': 'Corporate Email',
+          'contact.socialLabel': 'Social Media',
+          'contact.facebookText': 'Corporación SOLDERMAR on Facebook',
+          'contact.form.nameLabel': 'Full Name',
+          'contact.form.namePlaceholder': 'Your full name',
+          'contact.form.companyLabel': 'Company',
+          'contact.form.companyPlaceholder': 'Company or importer name',
+          'contact.form.countryLabel': 'Country',
+          'contact.form.countryPlaceholder': 'e.g. Netherlands, Spain, China',
+          'contact.form.volumeLabel': 'Volume',
+          'contact.form.volumePlaceholder': 'e.g. 2 containers / week',
+          'contact.form.messageLabel': 'Message',
+          'contact.form.messagePlaceholder':
+            'Tell us your preferred varieties (Hass/Fuerte), sizes, and destination port...',
+          'contact.submit': 'Send Message',
+          'footer.copy': '© 2026 Corporación SOLDERMAR. Áncash & La Libertad, Peru.',
+          'footer.top': 'Back to top ↑',
         },
       };
 
@@ -935,6 +1700,7 @@
       const langButtons = document.querySelectorAll('[data-lang]');
       const langIndicators = document.querySelectorAll('[data-lang-indicator]');
       const i18nElements = document.querySelectorAll('[data-i18n]');
+      const i18nPlaceholders = document.querySelectorAll('[data-i18n-placeholder]');
       const navLinks = document.querySelectorAll('[data-nav-link]');
 
       const menuToggle = document.getElementById('menu-toggle');
@@ -954,6 +1720,13 @@
           const key = el.getAttribute('data-i18n');
           if (dict[key]) {
             el.textContent = dict[key];
+          }
+        });
+
+        i18nPlaceholders.forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) {
+            el.setAttribute('placeholder', dict[key]);
           }
         });
 
@@ -1071,7 +1844,7 @@
               });
             });
           },
-          { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+          { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
         );
 
         sections.forEach((section) => spyObserver.observe(section));
@@ -1092,7 +1865,7 @@
               observer.unobserve(entry.target);
             });
           },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
         );
 
         revealEls.forEach((el) => revealObserver.observe(el));
