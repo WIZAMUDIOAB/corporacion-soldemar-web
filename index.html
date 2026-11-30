@@ -9,6 +9,43 @@
     content="Corporación SOLDERMAR: especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia."
   />
 
+  <!-- Open Graph / Social Sharing (WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Corporación SOLDERMAR" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:title" content="Corporación SOLDERMAR | Exportación de Paltas Peruanas" />
+  <meta
+    property="og:description"
+    content="Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia. Envíos FOB en contenedores de 40 pies."
+  />
+  <!-- IMPORTANTE: Reemplazar con la URL absoluta definitiva en tu dominio de producción -->
+  <meta
+    property="og:image"
+    content="https://images.unsplash.com/photo-1693942276719-8eb2b97ecce1?auto=format&fit=crop&w=1200&h=630&q=85"
+  />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paltas Hass peruanas de exportación - Corporación SOLDERMAR" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Corporación SOLDERMAR | Exportación de Paltas Peruanas" />
+  <meta
+    name="twitter:description"
+    content="Exportadores peruanos de palta Hass y Fuerte desde Áncash y La Libertad hacia Europa y Asia."
+  />
+  <meta
+    name="twitter:image"
+    content="https://images.unsplash.com/photo-1693942276719-8eb2b97ecce1?auto=format&fit=crop&w=1200&h=630&q=85"
+  />
+
+  <!-- Favicon Corporativo SOLDERMAR -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306120c'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%23F5A623' stroke-width='2'/%3E%3Cpath d='M10 19a6 6 0 0 1 12 0' fill='none' stroke='%23F5A623' stroke-width='2.2'/%3E%3Cline x1='6' y1='19' x2='26' y2='19' stroke='%23F5A623' stroke-width='2'/%3E%3Cline x1='8' y1='23.5' x2='24' y2='23.5' stroke='%23F6F8F6' stroke-width='1.8'/%3E%3C/svg%3E"
+  />
+
   <!-- Google Fonts: Oswald (Display) & Inter (Cuerpo/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -104,21 +141,33 @@
       mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
     }
 
-    /* Esquinas recortadas (notched corners) con clip-path */
+    /* Esquinas recortadas (notched corners) con clip-path y soporte Safari */
     .clip-notch-br {
+      -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
       clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
     }
 
     .clip-notch-tl-br {
+      -webkit-clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
       clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
+    }
+
+    /* Aceleración GPU Safari para contenedores animados */
+    .safari-gpu {
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
 
     /* Marquee infinita CSS */
     @keyframes marqueeScroll {
       from {
+        -webkit-transform: translate3d(0, 0, 0);
         transform: translate3d(0, 0, 0);
       }
       to {
+        -webkit-transform: translate3d(-50%, 0, 0);
         transform: translate3d(-50%, 0, 0);
       }
     }
@@ -126,6 +175,10 @@
     .marquee-track {
       display: flex;
       width: max-content;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
       animation: marqueeScroll 28s linear infinite;
       will-change: transform;
     }
@@ -203,14 +256,25 @@
     }
 
     @media (min-width: 1024px) {
-      #logistics-chapters.is-scrolly-active {
+      #logistics-chapters {
         position: relative;
         min-height: 360px;
         display: block;
       }
-      #logistics-chapters.is-scrolly-active > article {
+      #logistics-chapters > [data-log-chapter] {
         position: absolute;
         inset: 0;
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        will-change: transform, opacity;
+      }
+      #logistics-chapters > [data-log-chapter="1"],
+      #logistics-chapters > [data-log-chapter="2"] {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
       }
     }
 
@@ -569,7 +633,7 @@
 
           <!-- Capa 2 (Derecha): Palta flotante en alta calidad con máscara suave -->
           <div class="lg:col-span-5 relative z-10 flex items-center justify-center">
-            <div id="hero-avocado-float" class="relative w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[540px]">
+            <div id="hero-avocado-float" class="safari-gpu relative w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[540px]">
               <img
                 src="assets/hero-avocado.png"
                 alt="Palta Hass peruana entera y partida de exportación de Corporación SOLDERMAR"
@@ -1054,7 +1118,7 @@
     >
       <div
         id="logistics-stage"
-        class="relative w-full min-h-[700px] py-24 lg:py-28 flex items-center overflow-hidden"
+        class="safari-gpu relative w-full min-h-[700px] py-24 lg:py-28 flex items-center overflow-hidden"
       >
         <!-- Fondo: Video corto en bucle de puerto marítimo + poster -->
         <video
@@ -1395,7 +1459,9 @@
           <!-- Columna Derecha: Formulario flotante Glassmorphism -->
           <div class="lg:col-span-7" data-gsap-reveal>
             <div class="rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-7 sm:p-10 shadow-[0_32px_80px_rgba(0,0,0,0.55)]">
-              <form action="https://formspree.io/f/placeholder" method="POST" class="space-y-5">
+              <!-- IMPORTANTE: Reemplazar 'placeholder' con el ID real de Formspree -->
+              <form id="contact-form" action="https://formspree.io/f/placeholder" method="POST" class="space-y-5">
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
@@ -1409,6 +1475,7 @@
                       id="contact-name"
                       name="nombre"
                       type="text"
+                      autocomplete="name"
                       required
                       data-i18n-placeholder="contact.form.namePlaceholder"
                       placeholder="Tu nombre completo"
@@ -1428,6 +1495,7 @@
                       id="contact-company"
                       name="empresa"
                       type="text"
+                      autocomplete="organization"
                       required
                       data-i18n-placeholder="contact.form.companyPlaceholder"
                       placeholder="Razón social o importadora"
@@ -1449,6 +1517,7 @@
                       id="contact-country"
                       name="pais"
                       type="text"
+                      autocomplete="country-name"
                       required
                       data-i18n-placeholder="contact.form.countryPlaceholder"
                       placeholder="Ej. Países Bajos, España, China"
@@ -1495,10 +1564,11 @@
                 </div>
 
                 <button
+                  id="contact-submit"
                   type="submit"
-                  class="group w-full inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-abyss font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-full transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+                  class="group w-full inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover disabled:opacity-60 disabled:cursor-not-allowed text-brand-abyss font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-full transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
                 >
-                  <span data-i18n="contact.submit">Enviar Mensaje</span>
+                  <span id="contact-submit-text" data-i18n="contact.submit">Enviar Mensaje</span>
                   <svg
                     width="20"
                     height="20"
@@ -1515,6 +1585,13 @@
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
                 </button>
+
+                <div
+                  id="form-status"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden rounded-2xl border px-5 py-4 text-sm font-medium"
+                ></div>
               </form>
             </div>
           </div>
@@ -1641,6 +1718,11 @@
           'contact.form.messagePlaceholder':
             'Indícanos variedades (Hass/Fuerte), calibres requeridos y puerto de destino...',
           'contact.submit': 'Enviar Mensaje',
+          'contact.sending': 'Enviando...',
+          'contact.success':
+            '¡Mensaje enviado con éxito! Nuestro equipo comercial responderá a la brevedad.',
+          'contact.error':
+            'No se pudo enviar el mensaje. Verifica tu conexión o escríbenos directamente por WhatsApp.',
           'footer.copy': '© 2026 Corporación SOLDERMAR. Áncash y La Libertad, Perú.',
           'footer.top': 'Volver arriba ↑',
         },
@@ -1733,6 +1815,11 @@
           'contact.form.messagePlaceholder':
             'Tell us your preferred varieties (Hass/Fuerte), sizes, and destination port...',
           'contact.submit': 'Send Message',
+          'contact.sending': 'Sending...',
+          'contact.success':
+            'Message sent successfully! Our commercial team will get back to you shortly.',
+          'contact.error':
+            'Unable to send message. Please check your connection or reach out directly via WhatsApp.',
           'footer.copy': '© 2026 Corporación SOLDERMAR. Áncash & La Libertad, Peru.',
           'footer.top': 'Back to top ↑',
         },
@@ -2050,61 +2137,132 @@
             },
           });
 
-          // Scrollytelling pinned en Logística (solo escritorio >= 1024px)
-          const mm = gsap.matchMedia();
-          mm.add('(min-width: 1024px)', () => {
-            const chaptersWrap = document.getElementById('logistics-chapters');
-            const chapters = gsap.utils.toArray('[data-log-chapter]');
-            const stage = document.getElementById('logistics-stage');
-            if (!stage || !chaptersWrap || chapters.length < 3) return;
-
-            chaptersWrap.classList.add('is-scrolly-active');
-            stage.classList.add('lg:h-screen', 'lg:py-0');
-
-            gsap.set(chapters, { opacity: 0, y: 36, pointerEvents: 'none' });
-            gsap.set(chapters[0], { opacity: 1, y: 0, pointerEvents: 'auto' });
-
-            const scrollyTl = gsap.timeline({
-              scrollTrigger: {
-                trigger: stage,
-                start: 'top top',
-                end: '+=1800',
-                pin: true,
-                scrub: 0.65,
-                anticipatePin: 1,
-                onUpdate: (self) => {
-                  const p = self.progress;
-                  const idx = p < 0.36 ? 0 : p < 0.7 ? 1 : 2;
-                  setActiveLogisticsStep(idx);
-                },
-              },
-            });
-
-            scrollyTl
-              .to(chapters[0], { opacity: 1, y: 0, duration: 0.25 })
-              .to(chapters[0], { opacity: 0, y: -32, pointerEvents: 'none', duration: 0.25 })
-              .to(chapters[1], { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.28 }, '-=0.05')
-              .to(chapters[1], { opacity: 1, y: 0, duration: 0.22 })
-              .to(chapters[1], { opacity: 0, y: -32, pointerEvents: 'none', duration: 0.25 })
-              .to(chapters[2], { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.28 }, '-=0.05')
-              .to(chapters[2], { opacity: 1, y: 0, duration: 0.35 });
-
-            activeScrollyTrigger = scrollyTl.scrollTrigger;
-
-            return () => {
-              activeScrollyTrigger = null;
-              chaptersWrap.classList.remove('is-scrolly-active');
-              stage.classList.remove('lg:h-screen', 'lg:py-0');
-              gsap.set(chapters, { clearProps: 'all' });
-            };
-          });
+          // Scrollytelling pinned en Logística (solo escritorio >= 1024px; en móvil apilado normal)
         }
+
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 1024px)', () => {
+          const chapters = gsap.utils.toArray('[data-log-chapter]');
+          const stage = document.getElementById('logistics-stage');
+          if (!stage || chapters.length < 3) return;
+
+          stage.classList.add('lg:h-screen', 'lg:py-0');
+
+          const travelY = prefersReducedMotion ? 0 : 20;
+          gsap.set(chapters[0], { autoAlpha: 1, y: 0, pointerEvents: 'auto' });
+          gsap.set([chapters[1], chapters[2]], { autoAlpha: 0, y: travelY, pointerEvents: 'none' });
+
+          const scrollyTl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: stage,
+              start: 'top top',
+              end: '+=2000',
+              pin: true,
+              scrub: 0.5,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const p = self.progress;
+                const idx = p < 0.34 ? 0 : p < 0.72 ? 1 : 2;
+                setActiveLogisticsStep(idx);
+              },
+            },
+          });
+
+          scrollyTl
+            .to(chapters[0], { autoAlpha: 1, y: 0, duration: 0.25 }, 0)
+            .to(chapters[0], { autoAlpha: 0, y: -travelY, pointerEvents: 'none', duration: 0.09 }, 0.25)
+            .fromTo(
+              chapters[1],
+              { autoAlpha: 0, y: travelY, pointerEvents: 'none' },
+              { autoAlpha: 1, y: 0, pointerEvents: 'auto', duration: 0.09 },
+              0.34
+            )
+            .to(chapters[1], { autoAlpha: 1, y: 0, duration: 0.21 }, 0.43)
+            .to(chapters[1], { autoAlpha: 0, y: -travelY, pointerEvents: 'none', duration: 0.08 }, 0.64)
+            .fromTo(
+              chapters[2],
+              { autoAlpha: 0, y: travelY, pointerEvents: 'none' },
+              { autoAlpha: 1, y: 0, pointerEvents: 'auto', duration: 0.09 },
+              0.72
+            )
+            .to(chapters[2], { autoAlpha: 1, y: 0, duration: 0.19 }, 0.81);
+
+          activeScrollyTrigger = scrollyTl.scrollTrigger;
+
+          return () => {
+            activeScrollyTrigger = null;
+            stage.classList.remove('lg:h-screen', 'lg:py-0');
+            gsap.set(chapters, { clearProps: 'all' });
+          };
+        });
+
+        window.addEventListener('load', () => {
+          ScrollTrigger.refresh();
+        });
       } else if (lenisInstance) {
         function raf(time) {
           lenisInstance.raf(time);
           requestAnimationFrame(raf);
         }
         requestAnimationFrame(raf);
+      }
+
+      // ==================== ENVÍO ASÍNCRONO DEL FORMULARIO (FORMSPREE) ====================
+      const contactForm = document.getElementById('contact-form');
+      const contactSubmit = document.getElementById('contact-submit');
+      const contactSubmitText = document.getElementById('contact-submit-text');
+      const formStatus = document.getElementById('form-status');
+
+      if (contactForm && contactSubmit && contactSubmitText && formStatus) {
+        contactForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+
+          const currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
+
+          contactSubmit.disabled = true;
+          contactSubmit.setAttribute('aria-busy', 'true');
+          contactSubmitText.textContent = dict['contact.sending'];
+
+          formStatus.classList.add('hidden');
+          formStatus.classList.remove(
+            'border-[#25D366]/50',
+            'bg-[#25D366]/10',
+            'text-[#7cf2a6]',
+            'border-red-400/50',
+            'bg-red-500/10',
+            'text-red-200'
+          );
+
+          try {
+            const response = await fetch(contactForm.action, {
+              method: 'POST',
+              body: new FormData(contactForm),
+              headers: {
+                Accept: 'application/json',
+              },
+            });
+
+            if (response.ok) {
+              formStatus.textContent = dict['contact.success'];
+              formStatus.classList.add('border-[#25D366]/50', 'bg-[#25D366]/10', 'text-[#7cf2a6]');
+              formStatus.classList.remove('hidden');
+              contactForm.reset();
+            } else {
+              throw new Error(`HTTP ${response.status}`);
+            }
+          } catch {
+            formStatus.textContent = dict['contact.error'];
+            formStatus.classList.add('border-red-400/50', 'bg-red-500/10', 'text-red-200');
+            formStatus.classList.remove('hidden');
+          } finally {
+            contactSubmit.disabled = false;
+            contactSubmit.removeAttribute('aria-busy');
+            contactSubmitText.textContent = dict['contact.submit'];
+          }
+        });
       }
     })();
   </script>
