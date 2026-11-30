@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corporación SOLDERMAR | Exportación de Paltas Peruanas</title>
+  <meta
+    name="description"
+    content="Corporación SOLDERMAR: especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia."
+  />
+
+  <!-- Google Fonts: Oswald (Display) & Inter (Cuerpo/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0a1c12',
+              abyss: '#06120c',
+              surface: '#11291c',
+              gold: '#F5A623',
+              goldHover: '#FFB83D',
+              ink: '#F6F8F6',
+              muted: '#C4D1C8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    ::selection {
+      background-color: #F5A623;
+      color: #0a1c12;
+    }
+
+    /* Scrollbar corporativo */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06120c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b3b29;
+      border: 2px solid #06120c;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F5A623;
+    }
+
+    /* Animaciones GPU para carga inicial del Hero */
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes heroBgSettle {
+      from {
+        transform: scale3d(1.04, 1.04, 1);
+      }
+      to {
+        transform: scale3d(1, 1, 1);
+      }
+    }
+
+    .hero-bg-settle {
+      animation: heroBgSettle 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-stagger-1,
+    .hero-stagger-2,
+    .hero-stagger-3 {
+      opacity: 0;
+      animation: heroRise 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-stagger-1 {
+      animation-delay: 0ms;
+    }
+    .hero-stagger-2 {
+      animation-delay: 80ms;
+    }
+    .hero-stagger-3 {
+      animation-delay: 160ms;
+    }
+
+    /* Scroll reveal GPU-only (contenido visible por defecto si JS falla) */
+    .reveal-ready {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition:
+        opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Subrayado direccional en enlaces del Navbar */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      background-color: #F5A623;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+
+    /* Indicador deslizante ES / EN */
+    .lang-indicator {
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Drawer móvil desde la derecha */
+    .mobile-drawer {
+      transform: translate3d(100%, 0, 0);
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-drawer.is-open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-stagger-1,
+      .hero-stagger-2,
+      .hero-stagger-3,
+      .reveal-ready {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-brand-ink font-sans antialiased overflow-x-hidden">
+  <!-- Enlace de salto accesible -->
+  <a
+    href="#inicio"
+    data-i18n="a11y.skip"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-brand-gold focus:text-brand-dark focus:font-semibold focus:px-4 focus:py-2 focus:rounded-[2px]"
+  >
+    Saltar al contenido principal
+  </a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header
+    id="navbar"
+    class="fixed top-0 inset-x-0 z-50 h-20 bg-brand-dark/85 backdrop-blur-md transition-colors duration-200"
+  >
+    <div class="max-w-[1380px] mx-auto h-full px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-6">
+      <!-- Logo: SOLDERMAR -->
+      <a
+        href="#inicio"
+        class="inline-flex items-center gap-3 shrink-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold rounded-[2px]"
+        aria-label="Corporación SOLDERMAR - Inicio"
+      >
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          class="shrink-0 transition-transform duration-200 group-hover:scale-105"
+        >
+          <rect x="1.5" y="1.5" width="29" height="29" rx="2" stroke="#F5A623" stroke-width="2" />
+          <path d="M10 19C10 15.6863 12.6863 13 16 13C19.3137 13 22 15.6863 22 19" stroke="#F5A623" stroke-width="2.2" />
+          <line x1="6" y1="19" x2="26" y2="19" stroke="#F5A623" stroke-width="2" />
+          <line x1="8" y1="23.5" x2="24" y2="23.5" stroke="#F6F8F6" stroke-width="1.75" />
+          <line x1="16" y1="6.5" x2="16" y2="10" stroke="#F5A623" stroke-width="2" />
+        </svg>
+        <span class="font-display font-bold uppercase text-[1.65rem] tracking-[0.04em] text-brand-ink leading-none">
+          SOLDERMAR
+        </span>
+      </a>
+
+      <!-- Enlaces de navegación (Escritorio) -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-8">
+        <a
+          href="#inicio"
+          data-nav-link="inicio"
+          aria-current="page"
+          data-i18n="nav.home"
+          class="nav-link text-[15px] font-medium text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+        >
+          Inicio
+        </a>
+        <a
+          href="#nosotros"
+          data-nav-link="nosotros"
+          data-i18n="nav.about"
+          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+        >
+          Nosotros
+        </a>
+        <a
+          href="#producto"
+          data-nav-link="producto"
+          data-i18n="nav.product"
+          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+        >
+          Producto
+        </a>
+        <a
+          href="#logistica"
+          data-nav-link="logistica"
+          data-i18n="nav.logistics"
+          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+        >
+          Logística
+        </a>
+        <a
+          href="#contacto"
+          data-nav-link="contacto"
+          data-i18n="nav.contactLink"
+          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+        >
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Acciones derecha (Escritorio) -->
+      <div class="hidden lg:flex items-center gap-4 shrink-0">
+        <!-- Botón de idioma ES / EN -->
+        <div
+          role="group"
+          aria-label="Selector de idioma"
+          class="relative grid grid-cols-2 items-center bg-brand-surface/90 border border-white/15 rounded-[2px] p-0.5 w-[92px] h-10"
+        >
+          <span
+            aria-hidden="true"
+            data-lang-indicator
+            class="lang-indicator absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] bg-brand-gold rounded-[2px] pointer-events-none"
+          ></span>
+          <button
+            type="button"
+            data-lang="es"
+            aria-pressed="true"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-dark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            data-lang="en"
+            aria-pressed="false"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          >
+            EN
+          </button>
+        </div>
+
+        <!-- Botón destacado Contactar -->
+        <a
+          href="#contacto"
+          data-i18n="nav.contactBtn"
+          class="inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-sm px-5 py-2.5 h-10 rounded-[2px] transition-all duration-150 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+        >
+          Contactar
+        </a>
+      </div>
+
+      <!-- Controles móviles (< lg) -->
+      <div class="flex lg:hidden items-center gap-3">
+        <!-- Botón de idioma ES / EN rápido en barra móvil -->
+        <div
+          role="group"
+          aria-label="Selector de idioma móvil"
+          class="relative grid grid-cols-2 items-center bg-brand-surface/90 border border-white/15 rounded-[2px] p-0.5 w-[84px] h-9"
+        >
+          <span
+            aria-hidden="true"
+            data-lang-indicator
+            class="lang-indicator absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] bg-brand-gold rounded-[2px] pointer-events-none"
+          ></span>
+          <button
+            type="button"
+            data-lang="es"
+            aria-pressed="true"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-dark transition-colors duration-150"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            data-lang="en"
+            aria-pressed="false"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-muted transition-colors duration-150"
+          >
+            EN
+          </button>
+        </div>
+
+        <!-- Botón Menú Hamburguesa -->
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú de navegación"
+          class="inline-flex items-center justify-center w-10 h-10 bg-brand-surface/90 border border-white/15 rounded-[2px] text-brand-ink hover:border-brand-gold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+        >
+          <svg
+            id="icon-menu-open"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="square"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg
+            id="icon-menu-close"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="square"
+            aria-hidden="true"
+            class="hidden"
+          >
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Backdrop menú móvil -->
+  <div
+    id="mobile-backdrop"
+    class="hidden fixed inset-0 z-40 bg-brand-abyss/85 opacity-0 pointer-events-none transition-opacity duration-200 lg:hidden"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Drawer menú móvil -->
+  <aside
+    id="mobile-menu"
+    aria-label="Menú móvil"
+    aria-hidden="true"
+    class="hidden mobile-drawer fixed top-20 right-0 bottom-0 z-40 w-full max-w-xs bg-brand-dark px-6 py-8 flex-col justify-between lg:hidden"
+  >
+    <nav class="flex flex-col gap-1">
+      <a
+        href="#inicio"
+        data-mobile-link
+        data-nav-link="inicio"
+        data-i18n="nav.home"
+        class="min-h-[48px] px-3 rounded-[2px] flex items-center text-lg font-medium text-brand-ink bg-brand-surface/70"
+      >
+        Inicio
+      </a>
+      <a
+        href="#nosotros"
+        data-mobile-link
+        data-nav-link="nosotros"
+        data-i18n="nav.about"
+        class="min-h-[48px] px-3 rounded-[2px] flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-brand-surface/50 transition-colors"
+      >
+        Nosotros
+      </a>
+      <a
+        href="#producto"
+        data-mobile-link
+        data-nav-link="producto"
+        data-i18n="nav.product"
+        class="min-h-[48px] px-3 rounded-[2px] flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-brand-surface/50 transition-colors"
+      >
+        Producto
+      </a>
+      <a
+        href="#logistica"
+        data-mobile-link
+        data-nav-link="logistica"
+        data-i18n="nav.logistics"
+        class="min-h-[48px] px-3 rounded-[2px] flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-brand-surface/50 transition-colors"
+      >
+        Logística
+      </a>
+      <a
+        href="#contacto"
+        data-mobile-link
+        data-nav-link="contacto"
+        data-i18n="nav.contactLink"
+        class="min-h-[48px] px-3 rounded-[2px] flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-brand-surface/50 transition-colors"
+      >
+        Contacto
+      </a>
+    </nav>
+
+    <div class="pt-6 flex flex-col gap-4">
+      <a
+        href="#contacto"
+        data-mobile-link
+        data-i18n="nav.contactBtn"
+        class="w-full inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-base px-6 py-3.5 rounded-[2px] transition-all duration-150 active:scale-[0.98]"
+      >
+        Contactar
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==================== FASE 1: HERO SECTION ==================== -->
+    <section
+      id="inicio"
+      class="relative h-screen min-h-[640px] w-full overflow-hidden bg-brand-dark flex items-center"
+    >
+      <!-- Imagen de fondo: Paltas Hass de exportación en primer plano -->
+      <img
+        src="https://images.unsplash.com/photo-1693942276719-8eb2b97ecce1?auto=format&fit=crop&w=1920&q=85"
+        alt="Primer plano de paltas Hass frescas de exportación de Corporación SOLDERMAR"
+        fetchpriority="high"
+        decoding="async"
+        class="hero-bg-settle absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+      />
+
+      <!-- Tinte verde corporativo plano y scrim neutro para legibilidad -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-brand-dark/50 pointer-events-none"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20 pointer-events-none"
+      ></div>
+
+      <!-- Contenido principal del Hero -->
+      <div class="relative z-10 w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 pt-20">
+        <div class="max-w-5xl">
+          <h1
+            class="hero-stagger-1 font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.95] text-[clamp(2rem,6.4vw,5.75rem)]"
+          >
+            <span class="block" data-i18n="hero.titleLine1">CALIDAD PERUANA</span>
+            <span class="block" data-i18n="hero.titleLine2">QUE CRUZA FRONTERAS</span>
+          </h1>
+
+          <p
+            data-i18n="hero.subtitle"
+            class="hero-stagger-2 mt-6 sm:mt-7 max-w-[54ch] font-sans text-base sm:text-lg lg:text-[1.2rem] leading-[1.6] text-brand-muted font-normal"
+          >
+            Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia.
+          </p>
+
+          <div class="hero-stagger-3 mt-9 sm:mt-10">
+            <a
+              href="#producto"
+              class="group inline-flex items-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-[2px] transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+            >
+              <span data-i18n="hero.cta">Ver Productos</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="square"
+                aria-hidden="true"
+                class="transition-transform duration-150 group-hover:translate-x-1"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FASE 2 · SECCIÓN 1: NOSOTROS ==================== -->
+    <section
+      id="nosotros"
+      class="relative bg-brand-dark py-24 sm:py-28 lg:py-36 scroll-mt-20"
+    >
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Columna izquierda: Nuestra Historia -->
+          <div class="lg:col-span-7" data-reveal>
+            <h2
+              data-i18n="about.title"
+              class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+            >
+              NUESTRA HISTORIA
+            </h2>
+
+            <p
+              data-i18n="about.body"
+              class="mt-7 max-w-[60ch] font-sans text-base sm:text-lg leading-[1.75] text-brand-muted font-normal"
+            >
+              Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.
+            </p>
+
+            <div aria-hidden="true" class="mt-8 w-14 h-[3px] bg-brand-gold"></div>
+          </div>
+
+          <!-- Columna derecha: Bloque destacado Nuestra Misión -->
+          <div class="lg:col-span-5" data-reveal style="transition-delay: 80ms">
+            <div class="bg-brand-surface border-2 border-brand-gold rounded-[2px] p-8 sm:p-10 lg:p-12">
+              <h3
+                data-i18n="about.missionTitle"
+                class="font-display font-bold uppercase text-brand-gold tracking-[-0.01em] leading-[1.02] text-[clamp(1.75rem,2.8vw,2.25rem)]"
+              >
+                NUESTRA MISIÓN
+              </h3>
+
+              <p
+                data-i18n="about.missionBody"
+                class="mt-5 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.7] text-brand-ink font-normal"
+              >
+                Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FASE 2 · SECCIÓN 2: PRODUCTO ==================== -->
+    <section
+      id="producto"
+      class="relative bg-brand-surface py-24 sm:py-28 lg:py-36 scroll-mt-20"
+    >
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <!-- Encabezado centrado -->
+        <div class="max-w-2xl mx-auto text-center" data-reveal>
+          <h2
+            data-i18n="product.title"
+            class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+          >
+            NUESTRA PALTA
+          </h2>
+
+          <p
+            data-i18n="product.subtitle"
+            class="mt-4 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.6] text-brand-muted font-normal"
+          >
+            Calidad y volumen garantizado para los mercados más exigentes.
+          </p>
+        </div>
+
+        <!-- Grid de tarjetas (3 columnas en escritorio, 1 en móvil) -->
+        <div class="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Tarjeta 1: Variedades -->
+          <article
+            data-reveal
+            style="transition-delay: 0ms"
+            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5A623"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2.5C8.5 2.5 5.5 8.5 5.5 14a6.5 6.5 0 0 0 13 0c0-5.5-3-11.5-6.5-11.5Z" />
+              <circle cx="12" cy="14.5" r="2.75" />
+            </svg>
+            <h3
+              data-i18n="product.card1Title"
+              class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+            >
+              Variedades
+            </h3>
+            <p
+              data-i18n="product.card1Body"
+              class="mt-3 font-sans text-[15px] sm:text-base leading-[1.65] text-brand-muted"
+            >
+              Hass y Fuerte. Las variedades preferidas a nivel mundial por su sabor y textura.
+            </p>
+          </article>
+
+          <!-- Tarjeta 2: Calibres -->
+          <article
+            data-reveal
+            style="transition-delay: 60ms"
+            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5A623"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7h18v10H3z" />
+              <path d="M7 7v4" />
+              <path d="M11 7v2.5" />
+              <path d="M15 7v4" />
+              <path d="M19 7v2.5" />
+              <circle cx="12" cy="14" r="1.25" />
+            </svg>
+            <h3
+              data-i18n="product.card2Title"
+              class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+            >
+              Calibres
+            </h3>
+            <p
+              data-i18n="product.card2Body"
+              class="mt-3 font-sans text-[15px] sm:text-base leading-[1.65] text-brand-muted"
+            >
+              Del 12 al 32. Adaptables a los requerimientos exactos de cada cliente.
+            </p>
+          </article>
+
+          <!-- Tarjeta 3: Cosecha -->
+          <article
+            data-reveal
+            style="transition-delay: 120ms"
+            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5A623"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4.5" width="18" height="16.5" rx="1.5" />
+              <path d="M3 9.5h18" />
+              <path d="M8 2.5v4" />
+              <path d="M16 2.5v4" />
+              <path d="M9 15l2 2 4-4" />
+            </svg>
+            <h3
+              data-i18n="product.card3Title"
+              class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+            >
+              Cosecha
+            </h3>
+            <p
+              data-i18n="product.card3Body"
+              class="mt-3 font-sans text-[15px] sm:text-base leading-[1.65] text-brand-muted"
+            >
+              Disponibilidad todo el año. Abastecimiento continuo según temporada de cosecha.
+            </p>
+          </article>
+
+          <!-- Tarjeta 4: Zonas -->
+          <article
+            data-reveal
+            style="transition-delay: 180ms"
+            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5A623"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 21s-6-5.2-6-10.2a6 6 0 1 1 12 0C18 15.8 12 21 12 21Z" />
+              <circle cx="12" cy="10.5" r="2.25" />
+            </svg>
+            <h3
+              data-i18n="product.card4Title"
+              class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+            >
+              Zonas
+            </h3>
+            <p
+              data-i18n="product.card4Body"
+              class="mt-3 font-sans text-[15px] sm:text-base leading-[1.65] text-brand-muted"
+            >
+              Valles de Pomabamba y Sánchez Carrión (Áncash), y provincia de Virú (La Libertad).
+            </p>
+          </article>
+
+          <!-- Tarjeta 5: Empaque -->
+          <article
+            data-reveal
+            style="transition-delay: 240ms"
+            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5A623"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 8.5L12 3.5L3 8.5v7l9 5 9-5v-7Z" />
+              <path d="M3 8.5l9 5 9-5" />
+              <path d="M12 13.5v7" />
+              <path d="M7.5 6l9 5" />
+            </svg>
+            <h3
+              data-i18n="product.card5Title"
+              class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+            >
+              Empaque
+            </h3>
+            <p
+              data-i18n="product.card5Body"
+              class="mt-3 font-sans text-[15px] sm:text-base leading-[1.65] text-brand-muted"
+            >
+              Cartones de 4 kg. Diseñados para máxima protección y optimización de transporte.
+            </p>
+          </article>
+
+          <!-- Tarjeta 6: Capacidad -->
+          <article
+            data-reveal
+            style="transition-delay: 300ms"
+            class="group bg-brand-dark border-[1.5px] border-white/15 hover:border-brand-gold rounded-[2px] p-8 flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#F5A623"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2.5" y="6" width="19" height="12" rx="1" />
+              <path d="M7 9.5v5" />
+              <path d="M10.5 9.5v5" />
+              <path d="M14 9.5v5" />
+              <path d="M17.5 9.5v5" />
+              <path d="M2.5 18h19" />
+            </svg>
+            <h3
+              data-i18n="product.card6Title"
+              class="mt-6 font-display font-bold uppercase tracking-[0.01em] text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+            >
+              Capacidad
+            </h3>
+            <p
+              data-i18n="product.card6Body"
+              class="mt-3 font-sans text-[15px] sm:text-base leading-[1.65] text-brand-muted"
+            >
+              Hasta 60 contenedores por semana durante los picos de producción.
+            </p>
+          </article>
+        </div>
+
+        <!-- Botón CTA final centrado -->
+        <div class="mt-14 sm:mt-16 flex justify-center" data-reveal>
+          <a
+            href="#contacto"
+            class="group inline-flex items-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-semibold text-base sm:text-[1.0625rem] px-9 py-4 rounded-[2px] transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          >
+            <span data-i18n="product.cta">Solicitar Cotización</span>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="square"
+              aria-hidden="true"
+              class="transition-transform duration-150 group-hover:translate-x-1"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASE 3+: Secciones Logística y Contacto -->
+  </main>
+
+  <script>
+    (() => {
+      const TRANSLATIONS = {
+        es: {
+          'a11y.skip': 'Saltar al contenido principal',
+          'nav.home': 'Inicio',
+          'nav.about': 'Nosotros',
+          'nav.product': 'Producto',
+          'nav.logistics': 'Logística',
+          'nav.contactLink': 'Contacto',
+          'nav.contactBtn': 'Contactar',
+          'hero.titleLine1': 'CALIDAD PERUANA',
+          'hero.titleLine2': 'QUE CRUZA FRONTERAS',
+          'hero.subtitle':
+            'Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia.',
+          'hero.cta': 'Ver Productos',
+          'about.title': 'NUESTRA HISTORIA',
+          'about.body':
+            'Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.',
+          'about.missionTitle': 'NUESTRA MISIÓN',
+          'about.missionBody':
+            'Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.',
+          'product.title': 'NUESTRA PALTA',
+          'product.subtitle':
+            'Calidad y volumen garantizado para los mercados más exigentes.',
+          'product.card1Title': 'Variedades',
+          'product.card1Body':
+            'Hass y Fuerte. Las variedades preferidas a nivel mundial por su sabor y textura.',
+          'product.card2Title': 'Calibres',
+          'product.card2Body':
+            'Del 12 al 32. Adaptables a los requerimientos exactos de cada cliente.',
+          'product.card3Title': 'Cosecha',
+          'product.card3Body':
+            'Disponibilidad todo el año. Abastecimiento continuo según temporada de cosecha.',
+          'product.card4Title': 'Zonas',
+          'product.card4Body':
+            'Valles de Pomabamba y Sánchez Carrión (Áncash), y provincia de Virú (La Libertad).',
+          'product.card5Title': 'Empaque',
+          'product.card5Body':
+            'Cartones de 4 kg. Diseñados para máxima protección y optimización de transporte.',
+          'product.card6Title': 'Capacidad',
+          'product.card6Body':
+            'Hasta 60 contenedores por semana durante los picos de producción.',
+          'product.cta': 'Solicitar Cotización',
+        },
+        en: {
+          'a11y.skip': 'Skip to main content',
+          'nav.home': 'Home',
+          'nav.about': 'About Us',
+          'nav.product': 'Products',
+          'nav.logistics': 'Logistics',
+          'nav.contactLink': 'Contact',
+          'nav.contactBtn': 'Contact Us',
+          'hero.titleLine1': 'PERUVIAN QUALITY',
+          'hero.titleLine2': 'CROSSING BORDERS',
+          'hero.subtitle':
+            'Specialists in exporting Hass and Fuerte avocados from the valleys of Áncash and La Libertad to Europe and Asia.',
+          'hero.cta': 'View Products',
+          'about.title': 'OUR STORY',
+          'about.body':
+            'Founded in 2022, Corporación SOLDERMAR was born from a passion for Peruvian agriculture. With operations across Áncash and La Libertad, we have established ourselves as a strategic partner for supplying export-grade Hass and Fuerte avocados. Despite our young age, our team brings extensive industry experience, connecting the richness of our land directly with the most demanding markets worldwide.',
+          'about.missionTitle': 'OUR MISSION',
+          'about.missionBody':
+            'To supply export-grade avocados of the highest quality, guaranteeing freshness, exact sizing, and a steady supply to Europe and Asia.',
+          'product.title': 'OUR AVOCADOS',
+          'product.subtitle':
+            'Guaranteed quality and volume for the most demanding international markets.',
+          'product.card1Title': 'Varieties',
+          'product.card1Body':
+            'Hass and Fuerte. The world’s preferred varieties for their rich flavor and creamy texture.',
+          'product.card2Title': 'Sizes',
+          'product.card2Body':
+            'From 12 to 32. Tailored to the exact specifications of every international buyer.',
+          'product.card3Title': 'Harvest',
+          'product.card3Body':
+            'Year-round availability. Continuous supply aligned with seasonal harvest windows.',
+          'product.card4Title': 'Origins',
+          'product.card4Body':
+            'Pomabamba and Sánchez Carrión valleys (Áncash), and Virú province (La Libertad).',
+          'product.card5Title': 'Packaging',
+          'product.card5Body':
+            '4 kg cartons. Engineered for maximum fruit protection and freight efficiency.',
+          'product.card6Title': 'Capacity',
+          'product.card6Body':
+            'Up to 60 containers per week during peak harvest production.',
+          'product.cta': 'Request a Quote',
+        },
+      };
+
+      const navbar = document.getElementById('navbar');
+      const langButtons = document.querySelectorAll('[data-lang]');
+      const langIndicators = document.querySelectorAll('[data-lang-indicator]');
+      const i18nElements = document.querySelectorAll('[data-i18n]');
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileBackdrop = document.getElementById('mobile-backdrop');
+      const iconMenuOpen = document.getElementById('icon-menu-open');
+      const iconMenuClose = document.getElementById('icon-menu-close');
+      const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+
+      function setLanguage(lang) {
+        const dict = TRANSLATIONS[lang];
+        if (!dict) return;
+
+        document.documentElement.lang = lang;
+
+        i18nElements.forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        langIndicators.forEach((indicator) => {
+          indicator.style.transform =
+            lang === 'en' ? 'translate3d(100%, 0, 0)' : 'translate3d(0, 0, 0)';
+        });
+
+        langButtons.forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang') === lang;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.classList.toggle('text-brand-dark', isActive);
+          btn.classList.toggle('text-brand-muted', !isActive);
+          btn.classList.toggle('hover:text-brand-ink', !isActive);
+        });
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      let menuCloseTimer = null;
+
+      function toggleMobileMenu(forceOpen) {
+        const isOpen =
+          typeof forceOpen === 'boolean'
+            ? forceOpen
+            : menuToggle.getAttribute('aria-expanded') !== 'true';
+
+        clearTimeout(menuCloseTimer);
+
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+        );
+
+        iconMenuOpen.classList.toggle('hidden', isOpen);
+        iconMenuClose.classList.toggle('hidden', !isOpen);
+        document.body.classList.toggle('overflow-hidden', isOpen);
+
+        if (isOpen) {
+          mobileBackdrop.classList.remove('hidden');
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('flex');
+          mobileMenu.setAttribute('aria-hidden', 'false');
+
+          requestAnimationFrame(() => {
+            mobileMenu.classList.add('is-open');
+            mobileBackdrop.classList.add('opacity-100');
+            mobileBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+          });
+        } else {
+          mobileMenu.classList.remove('is-open');
+          mobileMenu.setAttribute('aria-hidden', 'true');
+          mobileBackdrop.classList.remove('opacity-100');
+          mobileBackdrop.classList.add('opacity-0', 'pointer-events-none');
+
+          menuCloseTimer = setTimeout(() => {
+            mobileBackdrop.classList.add('hidden');
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+          }, 240);
+        }
+      }
+
+      menuToggle.addEventListener('click', () => toggleMobileMenu());
+      mobileBackdrop.addEventListener('click', () => toggleMobileMenu(false));
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          toggleMobileMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      function handleScroll() {
+        const scrolled = window.scrollY > 20;
+        navbar.classList.toggle('bg-brand-dark/95', scrolled);
+        navbar.classList.toggle('bg-brand-dark/85', !scrolled);
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Scroll-spy para enlaces activos del Navbar
+      const sections = document.querySelectorAll('main > section[id]');
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const activeId = entry.target.getAttribute('id');
+
+              navLinks.forEach((link) => {
+                const isMatch = link.getAttribute('data-nav-link') === activeId;
+                const isMobile = link.hasAttribute('data-mobile-link');
+
+                if (isMatch) {
+                  link.setAttribute('aria-current', 'page');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+
+                link.classList.toggle('text-brand-ink', isMatch);
+                link.classList.toggle('text-brand-muted', !isMatch);
+                if (isMobile) {
+                  link.classList.toggle('bg-brand-surface/70', isMatch);
+                }
+              });
+            });
+          },
+          { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+        );
+
+        sections.forEach((section) => spyObserver.observe(section));
+      }
+
+      // Revelado fluido GPU al hacer scroll
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && revealEls.length > 0) {
+        revealEls.forEach((el) => el.classList.add('reveal-ready'));
+
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('reveal-visible');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+        );
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
