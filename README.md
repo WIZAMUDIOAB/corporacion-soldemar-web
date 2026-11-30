@@ -1,6 +1,6 @@
-# Corporación SOLDERMAR — Sitio Web Corporativo B2B
+# Corporación SOLDEMAR — Sitio Web Corporativo B2B
 
-Landing page corporativa de agroexportación para **Corporación SOLDERMAR**, especializada en el suministro y exportación de palta Hass y Fuerte desde los valles de **Pomabamba** en Áncash y **Sánchez Carrión y Virú** en La Libertad hacia Europa y Asia.
+Landing page corporativa de agroexportación para **Corporación SOLDEMAR**, especializada en el suministro y exportación de palta Hass y Fuerte desde los valles de **Pomabamba** en Áncash y **Sánchez Carrión y Virú** en La Libertad hacia Europa y Asia.
 
 ---
 
@@ -19,11 +19,12 @@ Landing page corporativa de agroexportación para **Corporación SOLDERMAR**, es
 
 ```text
 Pagina_Corporacion_Soldemar/
-├── index.html               # Página completa, estilos, traducciones ES/EN y lógica GSAP/Lenis/Formspree
-├── README.md                # Documentación técnica y guía de despliegue
+├── .gitignore               # Excluye la carpeta limpia de despliegue dist/
+├── index.html               # Página completa, estilos, SEO/OG, traducciones ES/EN y lógica GSAP/Lenis/Formspree
+├── README.md                # Documentación técnica y guía de despliegue (no se publica en dist/)
 └── assets/
-    ├── logo.webp            # Logo oficial de Corporación SOLDERMAR con fondo transparente
-    ├── hero-avocado.webp    # Fotografía de estudio optimizada para el Hero
+    ├── logo.webp            # Logo oficial y favicon de Corporación SOLDEMAR con fondo transparente
+    ├── hero-avocado.webp    # Fotografía de estudio optimizada para el Hero y Open Graph
     └── port-loop.webm       # Video corto en bucle de terminal marítima para Logística Global
 ```
 
@@ -35,13 +36,13 @@ Todo el sitio vive en `index.html` para facilitar el mantenimiento sin pasos de 
 
 1. **Datos de contacto y endpoints (`SITE_CONFIG`)**:
    - Ubica la constante `SITE_CONFIG` al inicio del `<script>` final en `index.html`.
-   - Desde ahí se centralizan `email`, `whatsappNumber`, `whatsappDisplay`, `facebookUrl` y `formspreeEndpoint`.
+   - Desde ahí se centralizan `email` (`corporacionsoldemar@gmail.com`), `whatsappNumber`, `whatsappDisplay` (`+51 993 513 420`), `facebookUrl` y `formspreeEndpoint` (`https://formspree.io/f/xaeognlr`).
    - Para migrar a correo con dominio propio (por ejemplo `export@corporacionsoldemar.com`), basta actualizar `SITE_CONFIG.email`.
 2. **Perfil futuro de LinkedIn**:
    - En la sección `#contacto` existe un bloque HTML comentado marcado como `LINKEDIN CORPORATIVO PREPARADO PARA ACTIVACIÓN FUTURA`. Cuando la empresa cree su página de LinkedIn, descomenta ese bloque y actualiza el `href`.
 3. **Textos bilingües (`TRANSLATIONS`)**:
    - Inmediatamente debajo de `SITE_CONFIG` se encuentra el objeto `TRANSLATIONS` con las claves `es` y `en` para todas las secciones, tarjetas, rutas y estados del formulario.
-   - Regla editorial del proyecto: evitar paréntesis en cualquier texto visible; usar comas, guiones largos `—` o puntos medios `·`.
+   - Regla editorial del proyecto: cero paréntesis en cualquier texto visible; usar comas, guiones largos `—` o puntos medios `·`.
 
 ---
 
@@ -61,18 +62,23 @@ Luego abre `http://localhost:8080` (o el puerto indicado en consola) en tu naveg
 
 ---
 
-## Activar el Formulario con Formspree
+## Formulario de Contacto Activo con Formspree
 
-1. Crea una cuenta gratuita en [Formspree](https://formspree.io/) y registra un nuevo formulario apuntando a `corporacionsoldemar@gmail.com`.
-2. Copia el ID generado por Formspree (por ejemplo `xyzabcde`).
-3. En `index.html`, reemplaza `REEMPLAZAR_CON_ID` en dos lugares:
-   - El atributo `action` de `<form id="contact-form" action="https://formspree.io/f/REEMPLAZAR_CON_ID" ...>`
-   - La propiedad `formspreeEndpoint` dentro de `SITE_CONFIG`.
-4. El formulario envía por `fetch` sin recargar la página, muestra el estado de carga (`Enviando...` / `Sending...`) y despliega la confirmación o el mensaje de error con acceso alternativo a WhatsApp.
+El formulario (`#contact-form`) está activo en producción apuntando a `https://formspree.io/f/xaeognlr` tanto en el atributo `action` como en `SITE_CONFIG.formspreeEndpoint`, con envío asíncrono vía `fetch` (`POST`, cabecera `Accept: application/json`) y mensajes de estado bilingües sin recargar la página.
+
+Campos incluidos en el formulario:
+- `nombre` (texto obligatorio)
+- `empresa` (texto obligatorio)
+- `email` (`type="email"`, obligatorio — placeholder ES `nombre@empresa.com`, EN `name@company.com`)
+- `pais` (texto obligatorio)
+- `volumen` (texto opcional)
+- `mensaje` (área de texto obligatoria)
+- `_subject` (campo oculto con asunto `"Nueva cotización web — Corporación SOLDEMAR"`)
+- `_gotcha` (campo trampa anti-spam oculto visualmente con `display:none`)
 
 ---
 
-## Despliegue en GitHub y Cloudflare Pages (Gratis)
+## Respaldo en GitHub y Despliegue en Cloudflare Pages con Wrangler
 
 ### 1. Subir los cambios a GitHub (`WIZAMUDIOAB/soldemar-web`)
 
@@ -82,18 +88,35 @@ git commit -m "chore: actualizacion de contenido y despliegue"
 git push -u origin main
 ```
 
-### 2. Conectar con Cloudflare Pages
+### 2. Preparar la carpeta limpia `dist/`
 
-1. Inicia sesión en [Cloudflare Dashboard](https://dash.cloudflare.com/) y ve a **Workers & Pages → Create → Pages → Connect to Git**.
-2. Selecciona el repositorio **`WIZAMUDIOAB/soldemar-web`** y la rama **`main`**.
-3. Configura los parámetros de compilación como sitio estático:
-   - **Framework preset:** `None`
-   - **Build command:** *(dejar vacío)*
-   - **Build output directory:** `.` (o `/` según la interfaz)
-4. Haz clic en **Save and Deploy**. Cada `git push` a `main` actualizará el sitio automáticamente.
+Para publicar únicamente archivos estáticos públicos (sin `.git`, `README.md` ni documentos `.md`), prepara una carpeta `dist/` temporal (ignorada por Git en `.gitignore`) con solo `index.html` y `assets/`:
 
-### 3. Conectar Dominio Propio (Cuando esté disponible)
+```powershell
+Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Path dist | Out-Null
+Copy-Item index.html dist/
+Copy-Item -Recurse assets dist/assets
+```
 
-1. En tu proyecto de Cloudflare Pages, entra a **Custom domains → Set up a custom domain**.
+### 3. Autenticar y desplegar con Wrangler en Cloudflare Pages
+
+```powershell
+# Verificar sesión activa (si no hay sesión, iniciar login en el navegador)
+npx wrangler whoami
+npx wrangler login
+
+# Crear el proyecto la primera vez si aún no existe
+npx wrangler pages project create soldemar-web --production-branch=main
+
+# Desplegar producción desde dist/
+npx wrangler pages deploy dist --project-name=soldemar-web --branch=main
+```
+
+URL pública esperada en producción: `https://soldemar-web.pages.dev`.
+
+### 4. Conectar Dominio Propio (Cuando esté disponible)
+
+1. En tu proyecto `soldemar-web` de Cloudflare Pages, entra a **Custom domains → Set up a custom domain**.
 2. Ingresa tu dominio (por ejemplo `corporacionsoldemar.com` y `www.corporacionsoldemar.com`) y sigue el asistente DNS de Cloudflare para emitir el certificado SSL automático.
-3. Actualiza las etiquetas `og:image` en `index.html` con la URL absoluta de tu dominio final (por ejemplo `https://corporacionsoldemar.com/assets/hero-avocado.webp`).
+3. Actualiza `og:url`, `og:image` y `twitter:image` en `<head>` de `index.html` con tu dominio final.
