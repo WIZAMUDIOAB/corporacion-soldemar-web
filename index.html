@@ -6,26 +6,26 @@
   <title>Corporación SOLDERMAR | Exportación de Paltas Peruanas</title>
   <meta
     name="description"
-    content="Corporación SOLDERMAR: especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia."
+    content="Corporación SOLDERMAR — Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia."
   />
 
-  <!-- Open Graph / Social Sharing (WhatsApp, LinkedIn) -->
+  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Corporación SOLDERMAR" />
   <meta property="og:locale" content="es_PE" />
   <meta property="og:title" content="Corporación SOLDERMAR | Exportación de Paltas Peruanas" />
   <meta
     property="og:description"
-    content="Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia. Envíos FOB en contenedores de 40 pies."
+    content="Especialistas en exportación de Paltas Hass y Fuerte desde Áncash y La Libertad hacia Europa y Asia. Envíos FOB en contenedores de 40 pies Reefer."
   />
-  <!-- IMPORTANTE: Reemplazar con la URL absoluta definitiva en tu dominio de producción -->
+  <!-- Reemplazar con URL absoluta final al publicar en Cloudflare Pages con dominio propio -->
   <meta
     property="og:image"
     content="https://images.unsplash.com/photo-1693942276719-8eb2b97ecce1?auto=format&fit=crop&w=1200&h=630&q=85"
   />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Paltas Hass peruanas de exportación - Corporación SOLDERMAR" />
+  <meta property="og:image:alt" content="Paltas Hass peruanas de exportación — Corporación SOLDERMAR" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -39,14 +39,10 @@
     content="https://images.unsplash.com/photo-1693942276719-8eb2b97ecce1?auto=format&fit=crop&w=1200&h=630&q=85"
   />
 
-  <!-- Favicon Corporativo SOLDERMAR -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306120c'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%23F5A623' stroke-width='2'/%3E%3Cpath d='M10 19a6 6 0 0 1 12 0' fill='none' stroke='%23F5A623' stroke-width='2.2'/%3E%3Cline x1='6' y1='19' x2='26' y2='19' stroke='%23F5A623' stroke-width='2'/%3E%3Cline x1='8' y1='23.5' x2='24' y2='23.5' stroke='%23F6F8F6' stroke-width='1.8'/%3E%3C/svg%3E"
-  />
+  <!-- Favicon Corporativo -->
+  <link rel="icon" type="image/webp" href="assets/logo.webp" />
 
-  <!-- Google Fonts: Oswald (Display) & Inter (Cuerpo/UI) -->
+  <!-- Google Fonts: Oswald & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -55,10 +51,7 @@
   />
 
   <!-- Lenis Smooth Scroll CSS -->
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css"
-  />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -72,14 +65,16 @@
           },
           colors: {
             brand: {
-              abyss: '#06120c',
-              dark: '#0a1c12',
-              surface: '#11291c',
-              elevated: '#163524',
+              forest: '#0B1710',
+              forestCard: '#102016',
+              ivory: '#F5F4EE',
+              ivoryCard: '#F7F6F0',
               gold: '#F5A623',
-              goldHover: '#FFB83D',
-              ink: '#F6F8F6',
-              muted: '#C4D1C8',
+              goldHover: '#E09112',
+              inkLight: '#122117',
+              mutedLight: '#4A594F',
+              inkDark: '#F6F8F6',
+              mutedDark: '#C4D1C8',
             },
           },
         },
@@ -88,10 +83,6 @@
   </script>
 
   <style>
-    :root {
-      color-scheme: dark;
-    }
-
     html.lenis,
     html.lenis body {
       height: auto;
@@ -103,64 +94,91 @@
 
     ::selection {
       background-color: #F5A623;
-      color: #06120c;
+      color: #0B1710;
     }
 
-    /* Scrollbar corporativo */
+    /* Scrollbar editorial */
     ::-webkit-scrollbar {
       width: 9px;
     }
     ::-webkit-scrollbar-track {
-      background: #06120c;
+      background: #0B1710;
     }
     ::-webkit-scrollbar-thumb {
-      background: #1b3b29;
-      border: 2px solid #06120c;
+      background: #23422f;
+      border: 2px solid #0B1710;
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #F5A623;
     }
 
-    /* Textura sutil dot-matrix */
-    .bg-dot-matrix {
+    /* Textura sutil de puntos sobre fondos oscuros */
+    .bg-dot-dark {
       background-image: radial-gradient(rgba(245, 166, 35, 0.075) 1px, transparent 1px);
       background-size: 28px 28px;
     }
 
-    /* Resplandor radial Capa 1 del Hero */
-    .hero-radial-glow {
-      background-image:
-        radial-gradient(circle 540px at 20% 46%, rgba(245, 166, 35, 0.14), rgba(134, 239, 172, 0.06) 45%, transparent 72%),
-        radial-gradient(circle 480px at 78% 48%, rgba(22, 101, 52, 0.35), transparent 70%);
+    /* Textura sutil de puntos sobre fondos claros cálidos */
+    .bg-dot-light {
+      background-image: radial-gradient(rgba(18, 33, 23, 0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
 
-    /* Máscara radial para fundir la palta flotante con #06120c */
+    /* Resplandor radial suave detrás de la palta en el Hero */
+    .hero-avocado-glow {
+      background-image: radial-gradient(
+        circle 380px at 50% 50%,
+        rgba(132, 189, 58, 0.22) 0%,
+        rgba(245, 166, 35, 0.08) 48%,
+        transparent 74%
+      );
+    }
+
+    /* Máscara radial para fundir el producto flotante sobre #0B1710 */
     .hero-avocado-mask {
       -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
       mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
     }
 
-    /* Esquinas recortadas (notched corners) con clip-path y soporte Safari */
-    .clip-notch-br {
-      -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
-      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
+    /* Flotación suave GPU por capas en Hero */
+    @keyframes floatY {
+      0%,
+      100% {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        -webkit-transform: translate3d(0, -10px, 0);
+        transform: translate3d(0, -10px, 0);
+      }
     }
 
-    .clip-notch-tl-br {
-      -webkit-clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
-      clip-path: polygon(32px 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%, 0 32px);
-    }
-
-    /* Aceleración GPU Safari para contenedores animados */
-    .safari-gpu {
+    .float-avocado {
       -webkit-transform: translateZ(0);
       transform: translateZ(0);
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
+      animation: floatY 6s ease-in-out infinite;
     }
 
-    /* Marquee infinita CSS */
+    .float-badge {
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      animation: floatY 5s ease-in-out 1.2s infinite;
+    }
+
+    /* Badge cristal del Hero */
+    .hero-glass-badge {
+      background: rgba(11, 23, 16, 0.72);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Marquee infinita GPU */
     @keyframes marqueeScroll {
       from {
         -webkit-transform: translate3d(0, 0, 0);
@@ -187,28 +205,36 @@
       animation-play-state: paused;
     }
 
-    /* Tarjetas Bento Glassmorphism + glow hover */
+    /* Tarjetas Bento Dark con glow hover */
     .bento-card {
       transition:
         transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
         border-color 240ms ease,
-        box-shadow 280ms ease,
-        background-color 240ms ease;
+        box-shadow 260ms ease;
     }
     .bento-card:hover {
-      border-color: rgba(245, 166, 35, 0.72);
+      border-color: rgba(245, 166, 35, 0.75);
       box-shadow:
-        0 20px 50px -15px rgba(0, 0, 0, 0.65),
-        0 0 32px -6px rgba(245, 166, 35, 0.22);
+        0 20px 50px -15px rgba(0, 0, 0, 0.6),
+        0 0 28px -6px rgba(245, 166, 35, 0.22);
     }
 
-    /* Marca de agua industrial EXPORT */
-    .watermark-export {
-      -webkit-text-stroke: 1.5px rgba(245, 166, 35, 0.16);
-      color: rgba(246, 248, 246, 0.04);
+    /* Revelado escalonado GPU para Bento Grid */
+    .bento-reveal {
+      opacity: 0;
+      -webkit-transform: translate3d(0, 20px, 0);
+      transform: translate3d(0, 20px, 0);
+      transition:
+        opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bento-reveal.is-revealed {
+      opacity: 1;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Subrayado direccional en enlaces del Navbar */
+    /* Subrayado direccional en Navbar (solo transform) */
     .nav-link {
       position: relative;
     }
@@ -230,29 +256,75 @@
       transform: scaleX(1);
     }
 
-    /* Indicador deslizante ES / EN */
     .lang-indicator {
       transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Drawer móvil */
-    .mobile-drawer {
-      transform: translate3d(100%, 0, 0);
-      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    /* Overlay móvil a pantalla completa (solo opacity + transform) */
+    .mobile-overlay {
+      opacity: 0;
+      -webkit-transform: translate3d(0, -16px, 0);
+      transform: translate3d(0, -16px, 0);
+      transition:
+        opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .mobile-drawer.is-open {
+    .mobile-overlay.is-open {
+      opacity: 1;
+      -webkit-transform: translate3d(0, 0, 0);
       transform: translate3d(0, 0, 0);
     }
 
-    /* Botones de ruta en Scrollytelling */
-    .route-step-btn[data-active='true'] {
-      background-color: rgba(245, 166, 35, 0.12);
-      border-color: rgba(245, 166, 35, 0.7);
+    /* Marca de agua EXPORT */
+    .watermark-export {
+      -webkit-text-stroke: 1.5px rgba(245, 166, 35, 0.14);
+      color: rgba(246, 248, 246, 0.035);
+    }
+
+    /* Controles de ruta en Logística Global */
+    .route-step-btn[data-active='true'],
+    .route-pill-btn[data-active='true'] {
+      background-color: rgba(245, 166, 35, 0.16);
+      border-color: #F5A623;
+      color: #F6F8F6;
+    }
+    .route-pill-btn[data-active='true'] {
+      background-color: #F5A623;
+      color: #0B1710;
     }
     .route-step-btn[data-active='true'] .route-step-dot {
       background-color: #F5A623;
       border-color: #F5A623;
-      box-shadow: 0 0 12px rgba(245, 166, 35, 0.6);
+      box-shadow: 0 0 12px rgba(245, 166, 35, 0.65);
+    }
+
+    /* Barra de progreso vertical animada exclusivamente con transform: scaleY */
+    #route-progress-fill {
+      transform-origin: top center;
+      transform: scaleY(0.3333);
+      transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Crossfade 250ms para Logística Global (tablet/móvil y contexto mapa) */
+    @media (max-width: 1023px) {
+      #logistics-chapters {
+        position: relative;
+      }
+      #logistics-chapters > [data-log-chapter] {
+        transition:
+          opacity 250ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #logistics-chapters > [data-log-chapter][data-chapter-active='false'] {
+        display: none;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+      }
+      #logistics-chapters > [data-log-chapter][data-chapter-active='true'] {
+        display: flex;
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     @media (min-width: 1024px) {
@@ -270,12 +342,28 @@
         backface-visibility: hidden;
         will-change: transform, opacity;
       }
-      #logistics-chapters > [data-log-chapter="1"],
-      #logistics-chapters > [data-log-chapter="2"] {
+      #logistics-chapters > [data-log-chapter='1'],
+      #logistics-chapters > [data-log-chapter='2'] {
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
       }
+    }
+
+    /* Capas dinámicas del mapa SVG de rutas */
+    .route-map-layer {
+      opacity: 0.18;
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+    .route-map-layer[data-map-active='true'] {
+      opacity: 1;
+    }
+
+    .safari-gpu {
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -286,50 +374,56 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .marquee-track {
+      .marquee-track,
+      .float-avocado,
+      .float-badge {
         animation: none !important;
+      }
+      .bento-reveal {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
-<body class="bg-brand-abyss text-brand-ink font-sans antialiased overflow-x-hidden">
+<body class="bg-brand-forest text-brand-inkDark font-sans antialiased overflow-x-hidden">
   <!-- Enlace de salto accesible -->
   <a
     href="#inicio"
     data-i18n="a11y.skip"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-brand-gold focus:text-brand-dark focus:font-semibold focus:px-4 focus:py-2 focus:rounded-full"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-brand-gold focus:text-brand-forest focus:font-semibold focus:px-4 focus:py-2 focus:rounded-full"
   >
     Saltar al contenido principal
   </a>
 
-  <!-- ==================== NAVBAR GLASSMÓRFICO ==================== -->
+  <!-- ==================== NAVBAR ==================== -->
   <header
     id="navbar"
-    class="fixed top-0 inset-x-0 z-50 h-20 bg-brand-abyss/75 backdrop-blur-xl border-b border-white/10 transition-colors duration-200"
+    class="fixed top-0 inset-x-0 z-40 h-20 bg-brand-forest/85 backdrop-blur-xl transition-colors duration-200"
   >
-    <div class="max-w-[1380px] mx-auto h-full px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-6">
-      <!-- Logo: Corporación SOLDERMAR -->
+    <div class="max-w-[1380px] mx-auto h-full px-5 sm:px-10 lg:px-14 flex items-center justify-between gap-4">
+      <!-- Logo real integrado limpiamente sin recuadros duros -->
       <a
         href="#inicio"
-        class="inline-flex items-center shrink-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold rounded-xl"
-        aria-label="Corporación SOLDERMAR - Inicio"
+        class="inline-flex items-center shrink-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold rounded-full"
+        aria-label="Corporación SOLDERMAR — Inicio"
       >
         <img
-          src="assets/logo.png"
+          src="assets/logo.webp"
           alt="Corporación SOLDERMAR Logo"
           decoding="async"
-          class="h-14 w-auto object-contain rounded-xl transition-transform duration-200 group-hover:scale-105"
+          class="h-12 sm:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
         />
       </a>
 
-      <!-- Enlaces de navegación (Escritorio) -->
+      <!-- Enlaces de navegación Escritorio -->
       <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-8">
         <a
           href="#inicio"
           data-nav-link="inicio"
           aria-current="page"
           data-i18n="nav.home"
-          class="nav-link text-[15px] font-medium text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          class="nav-link text-[15px] font-medium text-brand-inkDark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
         >
           Inicio
         </a>
@@ -337,7 +431,7 @@
           href="#nosotros"
           data-nav-link="nosotros"
           data-i18n="nav.about"
-          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          class="nav-link text-[15px] font-medium text-brand-mutedDark hover:text-brand-inkDark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
         >
           Nosotros
         </a>
@@ -345,7 +439,7 @@
           href="#producto"
           data-nav-link="producto"
           data-i18n="nav.product"
-          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          class="nav-link text-[15px] font-medium text-brand-mutedDark hover:text-brand-inkDark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
         >
           Producto
         </a>
@@ -353,7 +447,7 @@
           href="#logistica"
           data-nav-link="logistica"
           data-i18n="nav.logistics"
-          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          class="nav-link text-[15px] font-medium text-brand-mutedDark hover:text-brand-inkDark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
         >
           Logística
         </a>
@@ -361,15 +455,14 @@
           href="#contacto"
           data-nav-link="contacto"
           data-i18n="nav.contactLink"
-          class="nav-link text-[15px] font-medium text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          class="nav-link text-[15px] font-medium text-brand-mutedDark hover:text-brand-inkDark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
         >
           Contacto
         </a>
       </nav>
 
-      <!-- Acciones derecha (Escritorio) -->
+      <!-- Acciones derecha Escritorio -->
       <div class="hidden lg:flex items-center gap-4 shrink-0">
-        <!-- Selector ES / EN -->
         <div
           role="group"
           aria-label="Selector de idioma"
@@ -384,7 +477,7 @@
             type="button"
             data-lang="es"
             aria-pressed="true"
-            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-abyss transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-forest transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
           >
             ES
           </button>
@@ -392,28 +485,27 @@
             type="button"
             data-lang="en"
             aria-pressed="false"
-            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-muted hover:text-brand-ink transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-mutedDark hover:text-brand-inkDark transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
           >
             EN
           </button>
         </div>
 
-        <!-- Botón destacado Contactar -->
         <a
           href="#contacto"
           data-i18n="nav.contactBtn"
-          class="inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-brand-abyss font-semibold text-sm px-6 py-2.5 h-10 rounded-full transition-all duration-150 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+          class="inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-brand-forest font-semibold text-sm px-6 py-2.5 h-10 rounded-full transition-colors duration-150 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
         >
           Contactar
         </a>
       </div>
 
-      <!-- Controles móviles (< lg) -->
-      <div class="flex lg:hidden items-center gap-3">
+      <!-- Controles móviles -->
+      <div class="flex lg:hidden items-center gap-2.5">
         <div
           role="group"
           aria-label="Selector de idioma móvil"
-          class="relative grid grid-cols-2 items-center bg-white/5 border border-white/15 rounded-full p-1 w-[86px] h-9"
+          class="relative grid grid-cols-2 items-center bg-white/5 border border-white/15 rounded-full p-1 w-[84px] h-9"
         >
           <span
             aria-hidden="true"
@@ -424,7 +516,7 @@
             type="button"
             data-lang="es"
             aria-pressed="true"
-            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-abyss transition-colors duration-150"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-forest transition-colors duration-150"
           >
             ES
           </button>
@@ -432,7 +524,7 @@
             type="button"
             data-lang="en"
             aria-pressed="false"
-            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-muted transition-colors duration-150"
+            class="relative z-10 h-full text-xs font-bold tracking-wide text-brand-mutedDark transition-colors duration-150"
           >
             EN
           </button>
@@ -444,10 +536,9 @@
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Abrir menú de navegación"
-          class="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/15 rounded-full text-brand-ink hover:border-brand-gold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          class="inline-flex items-center justify-center w-10 h-10 bg-white/5 border border-white/15 rounded-full text-brand-inkDark hover:border-brand-gold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
         >
           <svg
-            id="icon-menu-open"
             width="20"
             height="20"
             viewBox="0 0 24 24"
@@ -461,47 +552,53 @@
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
-          <svg
-            id="icon-menu-close"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
-            class="hidden"
-          >
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Backdrop menú móvil -->
-  <div
-    id="mobile-backdrop"
-    class="hidden fixed inset-0 z-40 bg-brand-abyss/85 opacity-0 pointer-events-none transition-opacity duration-200 lg:hidden"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Drawer menú móvil -->
+  <!-- ==================== OVERLAY MÓVIL A PANTALLA COMPLETA ==================== -->
   <aside
     id="mobile-menu"
     aria-label="Menú móvil"
     aria-hidden="true"
-    class="hidden mobile-drawer fixed top-20 right-0 bottom-0 z-40 w-full max-w-xs bg-brand-dark/95 backdrop-blur-xl border-l border-white/10 rounded-l-3xl px-6 py-8 flex-col justify-between lg:hidden"
+    class="hidden mobile-overlay fixed inset-0 z-50 bg-brand-forest/95 backdrop-blur-xl px-6 py-6 flex-col justify-between lg:hidden"
   >
-    <nav class="flex flex-col gap-1.5">
+    <div class="flex items-center justify-between">
+      <img
+        src="assets/logo.webp"
+        alt="Corporación SOLDERMAR Logo"
+        class="h-12 w-auto object-contain"
+      />
+      <button
+        id="menu-close"
+        type="button"
+        aria-label="Cerrar menú de navegación"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/5 border border-white/15 text-brand-inkDark hover:border-brand-gold transition-colors"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col items-center justify-center gap-3 my-auto">
       <a
         href="#inicio"
         data-mobile-link
         data-nav-link="inicio"
         data-i18n="nav.home"
-        class="min-h-[48px] px-4 rounded-2xl flex items-center text-lg font-medium text-brand-ink bg-white/10"
+        class="min-h-[54px] px-8 rounded-full flex items-center justify-center font-display font-bold uppercase tracking-wide text-3xl text-brand-inkDark bg-white/10"
       >
         Inicio
       </a>
@@ -510,7 +607,7 @@
         data-mobile-link
         data-nav-link="nosotros"
         data-i18n="nav.about"
-        class="min-h-[48px] px-4 rounded-2xl flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-white/5 transition-colors"
+        class="min-h-[54px] px-8 rounded-full flex items-center justify-center font-display font-bold uppercase tracking-wide text-3xl text-brand-mutedDark hover:text-brand-inkDark transition-colors"
       >
         Nosotros
       </a>
@@ -519,7 +616,7 @@
         data-mobile-link
         data-nav-link="producto"
         data-i18n="nav.product"
-        class="min-h-[48px] px-4 rounded-2xl flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-white/5 transition-colors"
+        class="min-h-[54px] px-8 rounded-full flex items-center justify-center font-display font-bold uppercase tracking-wide text-3xl text-brand-mutedDark hover:text-brand-inkDark transition-colors"
       >
         Producto
       </a>
@@ -528,7 +625,7 @@
         data-mobile-link
         data-nav-link="logistica"
         data-i18n="nav.logistics"
-        class="min-h-[48px] px-4 rounded-2xl flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-white/5 transition-colors"
+        class="min-h-[54px] px-8 rounded-full flex items-center justify-center font-display font-bold uppercase tracking-wide text-3xl text-brand-mutedDark hover:text-brand-inkDark transition-colors"
       >
         Logística
       </a>
@@ -537,18 +634,18 @@
         data-mobile-link
         data-nav-link="contacto"
         data-i18n="nav.contactLink"
-        class="min-h-[48px] px-4 rounded-2xl flex items-center text-lg font-medium text-brand-muted hover:text-brand-ink hover:bg-white/5 transition-colors"
+        class="min-h-[54px] px-8 rounded-full flex items-center justify-center font-display font-bold uppercase tracking-wide text-3xl text-brand-mutedDark hover:text-brand-inkDark transition-colors"
       >
         Contacto
       </a>
     </nav>
 
-    <div class="pt-6 flex flex-col gap-4">
+    <div class="pt-4">
       <a
         href="#contacto"
         data-mobile-link
         data-i18n="nav.contactBtn"
-        class="w-full inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-brand-abyss font-semibold text-base px-6 py-3.5 rounded-full transition-all duration-150 active:scale-[0.98]"
+        class="w-full min-h-[52px] inline-flex items-center justify-center bg-brand-gold hover:bg-brand-goldHover text-brand-forest font-bold text-base px-6 py-4 rounded-full transition-colors duration-150 active:scale-[0.98]"
       >
         Contactar
       </a>
@@ -556,20 +653,17 @@
   </aside>
 
   <main>
-    <!-- ==================== TAREA 1: HERO CAPAS 2D + MARQUEE ==================== -->
+    <!-- ==================== SECCIÓN 1: HERO ==================== -->
     <section
       id="inicio"
-      class="relative min-h-screen w-full bg-brand-abyss bg-dot-matrix overflow-hidden flex flex-col justify-between pt-20"
+      class="relative min-h-screen w-full bg-brand-forest bg-dot-dark overflow-hidden flex flex-col justify-between pt-20"
     >
-      <!-- Capa 1: Resplandor radial dorado y verde lima sutil -->
-      <div aria-hidden="true" class="hero-radial-glow absolute inset-0 pointer-events-none"></div>
-
-      <!-- Contenido principal (Capas 2 y 3) -->
-      <div class="relative z-10 flex-1 flex items-center w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-10 lg:py-14">
-        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          <!-- Capa 3 (Izquierda): Textos gigantes Oswald + CTAs -->
-          <div class="lg:col-span-7 relative z-20">
-            <h1 class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.95] text-[clamp(1.95rem,4.9vw,4.45rem)]">
+      <div class="relative z-10 flex-1 flex items-center w-full max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-14 py-8 lg:py-12">
+        <!-- CSS Grid único: en móvil ordena Copy -> Palta -> Botones; en >=1024px 2 columnas -->
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto] gap-y-6 lg:gap-y-8 lg:gap-x-8 items-center">
+          <!-- Bloque 1: Título y Subtítulo -->
+          <div id="hero-copy" class="order-1 lg:col-span-7 lg:row-start-1 lg:self-end">
+            <h1 class="font-display font-bold uppercase text-brand-inkDark tracking-[-0.02em] leading-[0.95] text-[clamp(2.25rem,5vw,4.55rem)]">
               <span class="block overflow-hidden">
                 <span class="block" data-hero-line data-i18n="hero.titleLine1">CALIDAD PERUANA</span>
               </span>
@@ -581,198 +675,218 @@
             <p
               data-hero-fade
               data-i18n="hero.subtitle"
-              class="mt-6 sm:mt-7 max-w-[52ch] font-sans text-base sm:text-lg lg:text-[1.1875rem] leading-[1.65] text-brand-muted font-normal"
+              class="mt-5 sm:mt-6 max-w-[52ch] font-sans text-base sm:text-lg lg:text-[1.1875rem] leading-[1.65] text-brand-mutedDark font-normal"
             >
               Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia.
             </p>
-
-            <div data-hero-fade class="mt-9 sm:mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#producto"
-                class="group inline-flex items-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-abyss font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-full transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
-              >
-                <span data-i18n="hero.cta">Ver Productos</span>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  class="transition-transform duration-150 group-hover:translate-x-1"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-
-              <a
-                href="#logistica"
-                data-i18n="hero.secondaryCta"
-                class="inline-flex items-center gap-2.5 bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/15 hover:border-brand-gold/60 text-brand-ink font-medium text-base px-7 py-4 rounded-full transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
-              >
-                Logística Global
-              </a>
-            </div>
           </div>
 
-          <!-- Capa 2 (Derecha): Palta flotante en alta calidad con máscara suave -->
-          <div class="lg:col-span-5 relative z-10 flex items-center justify-center">
-            <div id="hero-avocado-float" class="safari-gpu relative w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[540px]">
+          <!-- Bloque 2 en móvil / Columna derecha en escritorio: Palta + Resplandor + Badge cristal -->
+          <div id="hero-visual" class="order-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center relative flex items-center justify-center py-2">
+            <!-- Resplandor radial suave detrás de la palta -->
+            <div aria-hidden="true" class="hero-avocado-glow absolute inset-0 pointer-events-none"></div>
+
+            <div id="hero-avocado-float" class="float-avocado relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[510px]">
               <img
-                src="assets/hero-avocado.png"
-                alt="Palta Hass peruana entera y partida de exportación de Corporación SOLDERMAR"
+                src="assets/hero-avocado.webp"
+                alt="Palta Hass peruana entera y partida de exportación — Corporación SOLDERMAR"
                 fetchpriority="high"
                 decoding="async"
                 class="hero-avocado-mask w-full aspect-square object-contain select-none pointer-events-none"
               />
 
-              <!-- Chip glassmórfico flotante -->
-              <div class="hidden sm:flex items-center gap-3 absolute bottom-6 left-2 lg:-left-4 bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3">
+              <!-- Badge cristal solapado en parte inferior izquierda de la palta -->
+              <div class="float-badge hero-glass-badge flex items-center gap-3 absolute bottom-3 left-0 sm:bottom-6 sm:-left-3 rounded-2xl px-4 py-3 z-20">
                 <span class="w-2.5 h-2.5 rounded-full bg-brand-gold shrink-0"></span>
                 <div>
-                  <div class="font-display font-bold uppercase text-sm tracking-wider text-brand-ink leading-none">
+                  <div class="font-display font-bold uppercase text-sm tracking-wider text-brand-inkDark leading-none">
                     HASS &amp; FUERTE
                   </div>
-                  <div data-i18n="hero.chipSub" class="mt-1 text-[13px] text-brand-muted leading-none">
-                    Calibres 12 – 32
+                  <div data-i18n="hero.chipSub" class="mt-1 text-[13px] text-brand-mutedDark leading-none">
+                    Calibres 12 — 32
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Bloque 3 en móvil / Fila inferior izquierda en escritorio: CTAs -->
+          <div id="hero-actions" data-hero-fade class="order-3 lg:col-span-7 lg:row-start-2 lg:self-start flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+            <a
+              href="#producto"
+              class="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-forest font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-full transition-colors duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+            >
+              <span data-i18n="hero.cta">Ver Productos</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="transition-transform duration-150 group-hover:translate-x-1"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+
+            <a
+              href="#logistica"
+              data-i18n="hero.secondaryCta"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/15 hover:border-brand-gold/60 text-brand-inkDark font-medium text-base px-7 py-4 rounded-full transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+            >
+              Logística Global
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Marquee Infinita inferior -->
-      <div class="marquee-wrap relative z-20 w-full border-y border-white/10 bg-brand-dark/75 backdrop-blur-md py-4 overflow-hidden">
+      <!-- Marquesina de transición de alto contraste -->
+      <div class="marquee-wrap relative z-20 w-full bg-brand-forestCard border-t border-white/10 py-4 overflow-hidden">
         <div class="marquee-track">
           <div class="flex items-center shrink-0">
-            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-lg sm:text-xl tracking-[0.08em] text-brand-ink px-6">
-              EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •
+            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-base sm:text-xl tracking-[0.08em] text-brand-inkDark px-6">
+              EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·
             </span>
-            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-lg sm:text-xl tracking-[0.08em] text-brand-gold px-6">
-              EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •
+            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-base sm:text-xl tracking-[0.08em] text-brand-gold px-6">
+              EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·
             </span>
-            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-lg sm:text-xl tracking-[0.08em] text-brand-ink px-6">
-              EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •
+            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-base sm:text-xl tracking-[0.08em] text-brand-inkDark px-6">
+              EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·
             </span>
           </div>
           <div class="flex items-center shrink-0" aria-hidden="true">
-            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-lg sm:text-xl tracking-[0.08em] text-brand-gold px-6">
-              EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •
+            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-base sm:text-xl tracking-[0.08em] text-brand-gold px-6">
+              EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·
             </span>
-            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-lg sm:text-xl tracking-[0.08em] text-brand-ink px-6">
-              EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •
+            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-base sm:text-xl tracking-[0.08em] text-brand-inkDark px-6">
+              EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·
             </span>
-            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-lg sm:text-xl tracking-[0.08em] text-brand-gold px-6">
-              EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •
+            <span data-i18n="hero.marquee" class="font-display font-bold uppercase text-base sm:text-xl tracking-[0.08em] text-brand-gold px-6">
+              EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·
             </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAREA 2: NOSOTROS (GEOMETRÍA EDITORIAL) ==================== -->
+    <!-- ==================== SECCIÓN 2: NUESTRA HISTORIA — MARFIL CÁLIDO #F5F4EE ==================== -->
     <section
       id="nosotros"
-      class="relative bg-brand-dark bg-dot-matrix py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
+      class="relative bg-brand-ivory bg-dot-light py-20 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
     >
-      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0">
-          <!-- Izquierda: Imagen plantación rounded-3xl con efecto Ken Burns al hover -->
-          <div class="lg:col-span-6 relative z-20" data-gsap-reveal>
-            <div class="group relative overflow-hidden rounded-3xl border border-white/15 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6] lg:max-h-[610px] shadow-[0_30px_70px_rgba(0,0,0,0.55)]">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14">
+          <!-- Columna Izquierda: Fotografía con Ken Burns y pestaña muescada inferior izquierda -->
+          <div class="lg:col-span-6" data-gsap-reveal>
+            <div class="group relative overflow-hidden rounded-3xl max-h-[360px] lg:max-h-[580px] aspect-[4/3] lg:aspect-[5/6]">
               <img
                 src="https://images.unsplash.com/photo-1681567846249-5b1066dbf5f2?auto=format&fit=crop&w=1400&q=85"
-                alt="Plantación de paltas frescas en los valles de exportación de Corporación SOLDERMAR"
+                alt="Plantación de paltas frescas en los valles de exportación — Corporación SOLDERMAR"
                 loading="lazy"
                 decoding="async"
                 class="w-full h-full object-cover object-center transition-transform duration-[2600ms] ease-out group-hover:scale-110 group-hover:translate-x-1.5"
               />
-              <div
-                aria-hidden="true"
-                class="absolute inset-0 bg-gradient-to-t from-brand-abyss/90 via-brand-abyss/20 to-transparent pointer-events-none"
-              ></div>
 
-              <!-- Estadísticas flotantes sobre la imagen -->
-              <div class="absolute bottom-5 left-5 right-5 sm:right-auto flex flex-wrap items-center gap-6 bg-brand-abyss/80 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-4">
-                <div>
-                  <div class="font-display font-bold text-3xl sm:text-4xl text-brand-gold leading-none">
-                    60+
+              <!-- Pestaña recortada en la esquina inferior izquierda con bordes redondeados invertidos -->
+              <div class="absolute bottom-0 left-0 z-10 bg-brand-ivory rounded-tr-3xl pt-4 pr-6 sm:pr-8 pb-2 pl-2 sm:pl-3">
+                <!-- Filete cóncavo superior -->
+                <svg
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  class="absolute -top-6 left-0 text-brand-ivory fill-current pointer-events-none"
+                >
+                  <path d="M0 0 L0 24 L24 24 A24 24 0 0 1 0 0 Z" />
+                </svg>
+                <!-- Filete cóncavo derecho -->
+                <svg
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  class="absolute bottom-0 -right-6 text-brand-ivory fill-current pointer-events-none"
+                >
+                  <path d="M0 0 L0 24 L24 24 A24 24 0 0 1 0 0 Z" />
+                </svg>
+
+                <div class="flex items-center gap-5 sm:gap-7">
+                  <div>
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-brand-gold leading-none">
+                      60+
+                    </div>
+                    <div data-i18n="about.stat1Label" class="mt-1 font-sans text-[13px] font-medium text-brand-mutedLight">
+                      Contenedores / Semana
+                    </div>
                   </div>
-                  <div data-i18n="about.stat1Label" class="mt-1 font-sans text-[13px] font-medium text-brand-muted">
-                    Contenedores / Semana
-                  </div>
-                </div>
-                <div class="pl-6 border-l border-white/15">
-                  <div class="font-display font-bold text-3xl sm:text-4xl text-brand-ink leading-none">
-                    2022
-                  </div>
-                  <div data-i18n="about.stat2Label" class="mt-1 font-sans text-[13px] font-medium text-brand-muted">
-                    Desde 2022
+                  <div class="pl-5 sm:pl-7 border-l border-brand-inkLight/15">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-brand-inkLight leading-none">
+                      2022
+                    </div>
+                    <div data-i18n="about.stat2Label" class="mt-1 font-sans text-[13px] font-medium text-brand-mutedLight">
+                      Desde 2022
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Derecha: Bloque verde más claro con esquina recortada (clip-path) y superposición -->
-          <div class="lg:col-span-6 lg:-ml-16 relative z-10" data-gsap-reveal>
-            <div class="bg-brand-surface border border-white/10 rounded-tl-3xl rounded-tr-3xl rounded-bl-3xl clip-notch-br p-8 sm:p-10 lg:pl-24 lg:pr-14 lg:py-14">
-              <h2
-                data-i18n="about.title"
-                class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+          <!-- Columna Derecha: Historia + Tarjeta oscura Nuestra Misión -->
+          <div class="lg:col-span-6" data-gsap-reveal>
+            <h2
+              data-i18n="about.title"
+              class="font-display font-bold uppercase text-brand-inkLight tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+            >
+              NUESTRA HISTORIA
+            </h2>
+
+            <p
+              data-i18n="about.body"
+              class="mt-6 max-w-[58ch] font-sans text-base sm:text-lg leading-[1.75] text-brand-mutedLight font-normal"
+            >
+              Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia estratégica en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio confiable para el abastecimiento de palta Hass y Fuerte de exportación. Respaldados por un equipo con amplia experiencia en agroexportación, conectamos la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.
+            </p>
+
+            <!-- Tarjeta Nuestra Misión en verde bosque oscuro -->
+            <div class="mt-8 bg-brand-forest rounded-3xl p-7 sm:p-9">
+              <h3
+                data-i18n="about.missionTitle"
+                class="font-display font-bold uppercase text-brand-gold tracking-[-0.01em] leading-[1.02] text-[clamp(1.6rem,2.6vw,2.1rem)]"
               >
-                NUESTRA HISTORIA
-              </h2>
+                NUESTRA MISIÓN
+              </h3>
 
               <p
-                data-i18n="about.body"
-                class="mt-6 max-w-[58ch] font-sans text-base sm:text-lg leading-[1.75] text-brand-muted font-normal"
+                data-i18n="about.missionBody"
+                class="mt-3.5 font-sans text-base sm:text-lg leading-[1.7] text-brand-ivory font-normal"
               >
-                Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.
+                Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.
               </p>
-
-              <!-- Bloque destacado Nuestra Misión -->
-              <div class="mt-8 bg-brand-abyss/60 backdrop-blur-md border border-brand-gold/75 rounded-3xl p-6 sm:p-8">
-                <h3
-                  data-i18n="about.missionTitle"
-                  class="font-display font-bold uppercase text-brand-gold tracking-[-0.01em] leading-[1.02] text-[clamp(1.6rem,2.6vw,2.1rem)]"
-                >
-                  NUESTRA MISIÓN
-                </h3>
-
-                <p
-                  data-i18n="about.missionBody"
-                  class="mt-3.5 font-sans text-base sm:text-lg leading-[1.7] text-brand-ink font-normal"
-                >
-                  Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.
-                </p>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAREA 3: PRODUCTO (BENTO GRID REAL) ==================== -->
+    <!-- ==================== SECCIÓN 3: NUESTRA PALTA · BENTO GRID — OSCURO #102016 ==================== -->
     <section
       id="producto"
-      class="relative bg-brand-abyss bg-dot-matrix py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
+      class="relative bg-brand-forestCard bg-dot-dark py-20 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
     >
-      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
-        <!-- Encabezado centrado con hoja de palta en marca de agua -->
-        <div class="relative max-w-2xl mx-auto text-center py-4" data-gsap-reveal>
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-14">
+        <div class="relative max-w-2xl mx-auto text-center py-4">
           <svg
             aria-hidden="true"
             viewBox="0 0 200 260"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none select-none opacity-[0.14]"
+            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none select-none opacity-[0.13]"
           >
             <path
               d="M100 16C136 48 164 104 156 164C150 206 124 232 100 244C76 232 50 206 44 164C36 104 64 48 100 16Z"
@@ -786,43 +900,43 @@
 
           <h2
             data-i18n="product.title"
-            class="relative z-10 font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+            class="relative z-10 font-display font-bold uppercase text-brand-inkDark tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
           >
             NUESTRA PALTA
           </h2>
 
           <p
             data-i18n="product.subtitle"
-            class="relative z-10 mt-4 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.6] text-brand-muted font-normal"
+            class="relative z-10 mt-4 font-sans text-base sm:text-lg lg:text-[1.125rem] leading-[1.6] text-brand-mutedDark font-normal"
           >
             Calidad y volumen garantizado para los mercados más exigentes.
           </p>
         </div>
 
-        <!-- Bento Grid de 12 columnas -->
-        <div class="mt-14 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5">
-          <!-- Bento 1 (Grande - 7 cols): Variedades con foto de fondo -->
+        <!-- Bento Grid: en móvil 1 col para Variedades/Calibres y 2x2 para las 4 métricas -->
+        <div class="mt-12 sm:mt-14 grid grid-cols-2 md:grid-cols-6 lg:grid-cols-12 gap-3.5 sm:gap-5">
+          <!-- Tarjeta 1: Variedades (overlay más ligero para lucir textura viva de paltas) -->
           <article
             data-bento-card
-            class="bento-card group relative md:col-span-6 lg:col-span-7 min-h-[310px] rounded-3xl overflow-hidden bg-white/5 backdrop-blur-md border border-white/10 p-8 sm:p-10 flex flex-col justify-between"
+            class="bento-card bento-reveal group relative col-span-2 md:col-span-6 lg:col-span-7 min-h-[290px] sm:min-h-[320px] rounded-3xl overflow-hidden bg-brand-forest border border-white/10 p-7 sm:p-10 flex flex-col justify-between"
           >
             <img
               src="https://images.unsplash.com/photo-1693942276719-8eb2b97ecce1?auto=format&fit=crop&w=1400&q=85"
-              alt="Paltas Hass frescas de exportación"
+              alt="Paltas Hass y Fuerte frescas de exportación"
               loading="lazy"
               decoding="async"
               class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none select-none"
             />
             <div
               aria-hidden="true"
-              class="absolute inset-0 bg-gradient-to-t from-brand-abyss via-brand-abyss/80 to-brand-abyss/45 pointer-events-none"
+              class="absolute inset-0 bg-gradient-to-t from-brand-forest/90 via-brand-forest/35 to-transparent pointer-events-none"
             ></div>
 
             <div class="relative z-10 flex items-center justify-between gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-brand-gold/15 backdrop-blur-md border border-brand-gold/40 flex items-center justify-center">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-forest/70 backdrop-blur-md border border-brand-gold/40 flex items-center justify-center">
                 <svg
-                  width="28"
-                  height="28"
+                  width="26"
+                  height="26"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#F5A623"
@@ -835,36 +949,36 @@
                   <circle cx="12" cy="14.5" r="2.75" />
                 </svg>
               </div>
-              <span class="bg-brand-gold text-brand-abyss font-display font-bold uppercase text-sm tracking-wider px-4 py-1.5 rounded-full">
-                HASS &amp; FUERTE
+              <span data-i18n="product.card1Badge" class="bg-brand-gold text-brand-forest font-display font-bold uppercase text-xs sm:text-sm tracking-wider px-4 py-1.5 rounded-full">
+                HASS &amp; FUERTE · CONVENCIONAL
               </span>
             </div>
 
             <div class="relative z-10 mt-12">
               <h3
                 data-i18n="product.card1Title"
-                class="font-display font-bold uppercase tracking-[0.01em] text-3xl sm:text-4xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+                class="font-display font-bold uppercase tracking-[0.01em] text-3xl sm:text-4xl text-brand-inkDark group-hover:text-brand-gold transition-colors duration-200"
               >
                 Variedades
               </h3>
               <p
                 data-i18n="product.card1Body"
-                class="mt-3 max-w-[48ch] font-sans text-base sm:text-lg leading-[1.6] text-brand-muted"
+                class="mt-2.5 max-w-[48ch] font-sans text-base sm:text-lg leading-[1.6] text-brand-inkDark/90"
               >
-                Hass y Fuerte. Las variedades preferidas a nivel mundial por su sabor y textura.
+                Hass y Fuerte — cultivo convencional de alto rendimiento, preferido a nivel mundial por su sabor y textura.
               </p>
             </div>
           </article>
 
-          <!-- Bento 2 (Mediana - 5 cols): Calibres con números gigantes -->
+          <!-- Tarjeta 2: Calibres -->
           <article
             data-bento-card
-            class="bento-card group relative md:col-span-6 lg:col-span-5 min-h-[310px] rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-8 sm:p-10 flex flex-col justify-between overflow-hidden"
+            class="bento-card bento-reveal group relative col-span-2 md:col-span-6 lg:col-span-5 min-h-[270px] sm:min-h-[320px] rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-7 sm:p-10 flex flex-col justify-between overflow-hidden"
           >
             <div class="flex items-center justify-between gap-4">
               <h3
                 data-i18n="product.card2Title"
-                class="font-display font-bold uppercase tracking-[0.01em] text-2xl sm:text-3xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+                class="font-display font-bold uppercase tracking-[0.01em] text-2xl sm:text-3xl text-brand-inkDark group-hover:text-brand-gold transition-colors duration-200"
               >
                 Calibres
               </h3>
@@ -886,8 +1000,8 @@
               </div>
             </div>
 
-            <div class="my-6">
-              <div class="font-display font-bold text-[clamp(3.75rem,5.5vw,5.25rem)] leading-none tracking-[-0.02em] text-brand-gold">
+            <div class="my-5">
+              <div class="font-display font-bold text-[clamp(3.5rem,5.5vw,5.25rem)] leading-none tracking-[-0.02em] text-brand-gold">
                 12 — 32
               </div>
               <div class="mt-4 h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
@@ -897,22 +1011,22 @@
 
             <p
               data-i18n="product.card2Body"
-              class="font-sans text-[15px] sm:text-base leading-[1.6] text-brand-muted"
+              class="font-sans text-[15px] sm:text-base leading-[1.6] text-brand-mutedDark"
             >
-              Del 12 al 32. Adaptables a los requerimientos exactos de cada cliente.
+              Del 12 al 32 — adaptables a los requerimientos exactos de cada cliente.
             </p>
           </article>
 
-          <!-- Bento 3 (Pequeña - 3 cols): Cosecha -->
+          <!-- Tarjeta 3: Cosecha (2x2 en móvil) -->
           <article
             data-bento-card
-            class="bento-card group md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-7 flex flex-col justify-between"
+            class="bento-card bento-reveal group col-span-1 md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-5 sm:p-7 flex flex-col justify-between"
           >
-            <div class="flex items-center justify-between gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
                 <svg
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#F5A623"
@@ -925,36 +1039,36 @@
                   <path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" />
                 </svg>
               </div>
-              <span data-i18n="product.card3Badge" class="font-display font-bold text-2xl text-brand-gold">
+              <span data-i18n="product.card3Badge" class="font-display font-bold text-lg sm:text-2xl text-brand-gold">
                 365 DÍAS
               </span>
             </div>
-            <div class="mt-8">
+            <div class="mt-5 sm:mt-8">
               <h3
                 data-i18n="product.card3Title"
-                class="font-display font-bold uppercase text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+                class="font-display font-bold uppercase text-xl sm:text-2xl text-brand-inkDark group-hover:text-brand-gold transition-colors duration-200"
               >
                 Cosecha
               </h3>
               <p
                 data-i18n="product.card3Body"
-                class="mt-2.5 font-sans text-[15px] leading-[1.6] text-brand-muted"
+                class="mt-2 font-sans text-xs sm:text-[15px] leading-[1.55] text-brand-mutedDark"
               >
-                Disponibilidad todo el año. Abastecimiento continuo según temporada de cosecha.
+                Disponibilidad todo el año — abastecimiento continuo según temporada de cosecha.
               </p>
             </div>
           </article>
 
-          <!-- Bento 4 (Pequeña - 3 cols): Zonas -->
+          <!-- Tarjeta 4: Zonas — Geografía corregida (2x2 en móvil) -->
           <article
             data-bento-card
-            class="bento-card group md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-7 flex flex-col justify-between"
+            class="bento-card bento-reveal group col-span-1 md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-5 sm:p-7 flex flex-col justify-between"
           >
-            <div class="flex items-center justify-between gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
                 <svg
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#F5A623"
@@ -967,36 +1081,36 @@
                   <circle cx="12" cy="10.5" r="2.25" />
                 </svg>
               </div>
-              <span class="font-display font-bold text-2xl text-brand-gold">
+              <span class="font-display font-bold text-lg sm:text-2xl text-brand-gold">
                 PERÚ
               </span>
             </div>
-            <div class="mt-8">
+            <div class="mt-5 sm:mt-8">
               <h3
                 data-i18n="product.card4Title"
-                class="font-display font-bold uppercase text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+                class="font-display font-bold uppercase text-xl sm:text-2xl text-brand-inkDark group-hover:text-brand-gold transition-colors duration-200"
               >
                 Zonas
               </h3>
               <p
                 data-i18n="product.card4Body"
-                class="mt-2.5 font-sans text-[15px] leading-[1.6] text-brand-muted"
+                class="mt-2 font-sans text-xs sm:text-[15px] leading-[1.55] text-brand-mutedDark"
               >
-                Valles de Pomabamba y Sánchez Carrión (Áncash), y provincia de Virú (La Libertad).
+                Valles de Pomabamba en Áncash, junto a Sánchez Carrión y Virú en La Libertad.
               </p>
             </div>
           </article>
 
-          <!-- Bento 5 (Pequeña - 3 cols): Empaque -->
+          <!-- Tarjeta 5: Empaque (2x2 en móvil) -->
           <article
             data-bento-card
-            class="bento-card group md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-7 flex flex-col justify-between"
+            class="bento-card bento-reveal group col-span-1 md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-5 sm:p-7 flex flex-col justify-between"
           >
-            <div class="flex items-center justify-between gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
                 <svg
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#F5A623"
@@ -1009,36 +1123,36 @@
                   <path d="M3 8.5l9 5 9-5M12 13.5v7" />
                 </svg>
               </div>
-              <span class="font-display font-bold text-2xl text-brand-gold">
+              <span class="font-display font-bold text-lg sm:text-2xl text-brand-gold">
                 4 KG
               </span>
             </div>
-            <div class="mt-8">
+            <div class="mt-5 sm:mt-8">
               <h3
                 data-i18n="product.card5Title"
-                class="font-display font-bold uppercase text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+                class="font-display font-bold uppercase text-xl sm:text-2xl text-brand-inkDark group-hover:text-brand-gold transition-colors duration-200"
               >
                 Empaque
               </h3>
               <p
                 data-i18n="product.card5Body"
-                class="mt-2.5 font-sans text-[15px] leading-[1.6] text-brand-muted"
+                class="mt-2 font-sans text-xs sm:text-[15px] leading-[1.55] text-brand-mutedDark"
               >
-                Cartones de 4 kg. Diseñados para máxima protección y optimización de transporte.
+                Cartones de 4 kg — diseñados para máxima protección y optimización de transporte.
               </p>
             </div>
           </article>
 
-          <!-- Bento 6 (Pequeña - 3 cols): Capacidad -->
+          <!-- Tarjeta 6: Capacidad (2x2 en móvil) -->
           <article
             data-bento-card
-            class="bento-card group md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-7 flex flex-col justify-between"
+            class="bento-card bento-reveal group col-span-1 md:col-span-3 lg:col-span-3 rounded-3xl bg-white/5 backdrop-blur-md border border-white/10 p-5 sm:p-7 flex flex-col justify-between"
           >
-            <div class="flex items-center justify-between gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
                 <svg
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="#F5A623"
@@ -1051,20 +1165,20 @@
                   <path d="M7 9.5v5M10.5 9.5v5M14 9.5v5M17.5 9.5v5" />
                 </svg>
               </div>
-              <span data-i18n="product.card6Badge" class="font-display font-bold text-2xl text-brand-gold">
+              <span data-i18n="product.card6Badge" class="font-display font-bold text-lg sm:text-2xl text-brand-gold">
                 60 / SEM
               </span>
             </div>
-            <div class="mt-8">
+            <div class="mt-5 sm:mt-8">
               <h3
                 data-i18n="product.card6Title"
-                class="font-display font-bold uppercase text-2xl text-brand-ink group-hover:text-brand-gold transition-colors duration-200"
+                class="font-display font-bold uppercase text-xl sm:text-2xl text-brand-inkDark group-hover:text-brand-gold transition-colors duration-200"
               >
                 Capacidad
               </h3>
               <p
                 data-i18n="product.card6Body"
-                class="mt-2.5 font-sans text-[15px] leading-[1.6] text-brand-muted"
+                class="mt-2 font-sans text-xs sm:text-[15px] leading-[1.55] text-brand-mutedDark"
               >
                 Hasta 60 contenedores por semana durante los picos de producción.
               </p>
@@ -1072,11 +1186,11 @@
           </article>
         </div>
 
-        <!-- Botón CTA final centrado -->
-        <div class="mt-14 sm:mt-16 flex justify-center" data-gsap-reveal>
+        <!-- Botón CTA centrado -->
+        <div class="mt-12 sm:mt-16 flex justify-center">
           <a
             href="#contacto"
-            class="group inline-flex items-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-abyss font-semibold text-base sm:text-[1.0625rem] px-9 py-4 rounded-full transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+            class="group inline-flex items-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-forest font-semibold text-base sm:text-[1.0625rem] px-9 py-4 rounded-full transition-colors duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
           >
             <span data-i18n="product.cta">Solicitar Cotización</span>
             <svg
@@ -1099,16 +1213,16 @@
       </div>
     </section>
 
-    <!-- ==================== TAREA 4: LOGÍSTICA Y EXPORTACIÓN (SCROLLYTELLING) ==================== -->
+    <!-- ==================== SECCIÓN 4: LOGÍSTICA GLOBAL — OSCURO #0B1710 ==================== -->
     <section
       id="logistica"
-      class="relative bg-brand-abyss scroll-mt-20"
+      class="relative bg-brand-forest scroll-mt-20"
     >
       <div
         id="logistics-stage"
-        class="safari-gpu relative w-full min-h-[700px] py-24 lg:py-28 flex items-center overflow-hidden"
+        class="safari-gpu relative w-full min-h-[680px] py-20 lg:py-24 flex items-center overflow-hidden"
       >
-        <!-- Fondo: Video corto en bucle de puerto marítimo + poster -->
+        <!-- Fondo: Video portuario en bucle + poster contrastado -->
         <video
           autoplay
           muted
@@ -1116,208 +1230,295 @@
           playsinline
           preload="metadata"
           poster="https://images.unsplash.com/photo-1769837496184-32831581c55a?auto=format&fit=crop&w=1920&q=85"
-          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none brightness-[0.55] saturate-[0.75]"
+          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none brightness-[0.55] saturate-[0.8]"
         >
           <source src="assets/port-loop.webm" type="video/webm" />
         </video>
 
-        <!-- Overlays verde abismo -->
-        <div aria-hidden="true" class="absolute inset-0 bg-brand-abyss/75 pointer-events-none"></div>
+        <!-- Overlay verde bosque oscuro -->
+        <div aria-hidden="true" class="absolute inset-0 bg-brand-forest/75 pointer-events-none"></div>
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-gradient-to-b from-brand-abyss via-transparent to-brand-abyss pointer-events-none"
+          class="absolute inset-0 bg-gradient-to-b from-brand-forest via-transparent to-brand-forest pointer-events-none"
         ></div>
 
-        <!-- Texto flotante gigante EXPORT en el fondo -->
+        <!-- Mapa SVG minimalista dinámico que resalta la ruta activa -->
+        <svg
+          id="logistics-route-map"
+          aria-hidden="true"
+          viewBox="0 0 1200 520"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full max-w-[1280px] mx-auto opacity-30 pointer-events-none select-none"
+        >
+          <!-- Retícula global discreta -->
+          <line x1="80" y1="260" x2="1120" y2="260" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 8" opacity="0.35" />
+          <line x1="420" y1="40" x2="420" y2="480" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 8" opacity="0.25" />
+          <line x1="720" y1="40" x2="720" y2="480" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 8" opacity="0.25" />
+
+          <!-- Siluetas geométricas minimalistas: Américas, Europa, Asia -->
+          <path d="M290 120L345 140L365 205L430 270L455 340L405 445L365 450L355 350L335 280L295 215Z" stroke="#C4D1C8" stroke-width="1" opacity="0.35" />
+          <path d="M565 110L660 95L710 135L685 185L595 190L555 155Z" stroke="#C4D1C8" stroke-width="1" opacity="0.35" />
+          <path d="M725 120L935 105L1035 165L995 255L885 285L795 245L735 185Z" stroke="#C4D1C8" stroke-width="1" opacity="0.35" />
+
+          <!-- Capa 0: Nodo Perú · Callao y Chancay -->
+          <g class="route-map-layer" data-map-step="0" data-map-active="true">
+            <circle cx="356" cy="308" r="24" stroke="#F5A623" stroke-width="1.5" opacity="0.55" />
+            <circle cx="356" cy="308" r="7" fill="#F5A623" />
+          </g>
+
+          <!-- Capa 1: Ruta Atlántico hacia Europa Central y Occidental -->
+          <g class="route-map-layer" data-map-step="1" data-map-active="false">
+            <path d="M356 308C430 190 500 155 618 148" stroke="#F5A623" stroke-width="2.2" stroke-dasharray="6 6" />
+            <circle cx="618" cy="148" r="14" stroke="#F5A623" stroke-width="1.5" />
+            <circle cx="618" cy="148" r="5" fill="#F5A623" />
+          </g>
+
+          <!-- Capa 2: Ruta Pacífico hacia China, Japón y Tailandia -->
+          <g class="route-map-layer" data-map-step="2" data-map-active="false">
+            <path d="M356 308C230 270 150 230 70 210" stroke="#F5A623" stroke-width="2.2" stroke-dasharray="6 6" />
+            <path d="M1130 210C1060 205 995 205 930 215" stroke="#F5A623" stroke-width="2.2" stroke-dasharray="6 6" />
+            <circle cx="930" cy="215" r="14" stroke="#F5A623" stroke-width="1.5" />
+            <circle cx="930" cy="215" r="5" fill="#F5A623" />
+            <circle cx="988" cy="190" r="5" fill="#F5A623" />
+            <circle cx="892" cy="252" r="5" fill="#F5A623" />
+          </g>
+        </svg>
+
+        <!-- Texto flotante gigante EXPORT -->
         <div
           aria-hidden="true"
-          class="watermark-export absolute inset-x-0 top-12 text-center font-display font-bold uppercase text-[clamp(5.5rem,18vw,17rem)] leading-none tracking-[0.08em] select-none pointer-events-none whitespace-nowrap"
+          class="watermark-export absolute inset-x-0 top-10 text-center font-display font-bold uppercase text-[clamp(5.25rem,18vw,17rem)] leading-none tracking-[0.08em] select-none pointer-events-none whitespace-nowrap"
         >
           EXPORT
         </div>
 
-        <!-- Contenido Scrollytelling 2 columnas -->
-        <div class="relative z-10 w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div class="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-14">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <!-- Izquierda: Línea de tiempo de rutas (clip-path notched + glassmorphism) -->
+            <!-- Columna Izquierda: Selector móvil tipo pills (<768px) y panel vertical (>=768px) -->
             <div class="lg:col-span-5">
-              <div class="bg-brand-dark/80 backdrop-blur-xl border border-white/15 rounded-3xl clip-notch-tl-br p-7 sm:p-9">
-                <div class="flex items-center justify-between gap-4">
+              <!-- Cabecera y Pills horizontales para móvil < 768px -->
+              <div class="md:hidden">
+                <div class="flex items-center justify-between gap-4 mb-4">
                   <h2
                     data-i18n="logistics.title"
-                    class="font-display font-bold uppercase text-3xl sm:text-4xl text-brand-ink tracking-[-0.01em]"
+                    class="font-display font-bold uppercase text-3xl text-brand-inkDark tracking-[-0.01em]"
                   >
                     LOGÍSTICA GLOBAL
                   </h2>
                   <span
-                    id="logistics-counter"
+                    data-logistics-counter
+                    class="font-display font-bold text-lg text-brand-gold tabular-nums"
+                  >
+                    01 / 03
+                  </span>
+                </div>
+
+                <div role="tablist" aria-label="Rutas logísticas" class="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    role="tab"
+                    data-route-step="0"
+                    data-active="true"
+                    data-i18n="logistics.pill1"
+                    class="route-pill-btn rounded-full border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-brand-inkDark transition-colors duration-200"
+                  >
+                    01 Callao
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-route-step="1"
+                    data-active="false"
+                    data-i18n="logistics.pill2"
+                    class="route-pill-btn rounded-full border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-brand-inkDark transition-colors duration-200"
+                  >
+                    02 Europa
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-route-step="2"
+                    data-active="false"
+                    data-i18n="logistics.pill3"
+                    class="route-pill-btn rounded-full border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-brand-inkDark transition-colors duration-200"
+                  >
+                    03 Asia
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel vertical para Tablet y Escritorio >= 768px -->
+              <div class="hidden md:block bg-brand-forestCard/85 backdrop-blur-xl border border-white/15 rounded-3xl p-8">
+                <div class="flex items-center justify-between gap-4">
+                  <h2
+                    data-i18n="logistics.title"
+                    class="font-display font-bold uppercase text-3xl sm:text-4xl text-brand-inkDark tracking-[-0.01em]"
+                  >
+                    LOGÍSTICA GLOBAL
+                  </h2>
+                  <span
+                    data-logistics-counter
                     class="font-display font-bold text-xl text-brand-gold tabular-nums"
                   >
                     01 / 03
                   </span>
                 </div>
 
-                <!-- Línea de tiempo vertical con progreso dinámico -->
                 <div class="mt-8 relative pl-7 space-y-3.5">
-                  <div
-                    aria-hidden="true"
-                    class="absolute left-[11px] top-6 bottom-6 w-[2px] bg-white/15"
-                  >
-                    <div
-                      id="route-progress-fill"
-                      class="w-full h-1/3 bg-brand-gold origin-top transition-all duration-300"
-                    ></div>
+                  <div aria-hidden="true" class="absolute left-[11px] top-6 bottom-6 w-[2px] bg-white/15 overflow-hidden">
+                    <div id="route-progress-fill" class="w-full h-full bg-brand-gold"></div>
                   </div>
 
-                  <!-- Paso 1 -->
                   <button
                     type="button"
                     data-route-step="0"
                     data-active="true"
-                    class="route-step-btn relative w-full text-left rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition-all duration-200 hover:border-brand-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
+                    class="route-step-btn relative w-full text-left rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition-colors duration-200 hover:border-brand-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
                   >
                     <span
                       aria-hidden="true"
-                      class="route-step-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 bg-brand-abyss absolute -left-[22px] top-1/2 -translate-y-1/2 transition-all duration-200"
+                      class="route-step-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 bg-brand-forest absolute -left-[22px] top-1/2 -translate-y-1/2 transition-all duration-200"
                     ></span>
                     <div class="flex items-center justify-between gap-2">
-                      <span data-i18n="logistics.step1Title" class="font-display font-bold uppercase text-xl text-brand-ink">
+                      <span data-i18n="logistics.step1Title" class="font-display font-bold uppercase text-xl text-brand-inkDark">
                         Callao y Chancay
                       </span>
                       <span class="text-[13px] font-semibold text-brand-gold">FOB · 40 ft</span>
                     </div>
-                    <div data-i18n="logistics.step1Sub" class="mt-0.5 text-sm text-brand-muted">
-                      Puertos de Salida · Contenedores 40 pies
+                    <div data-i18n="logistics.step1Sub" class="mt-0.5 text-sm text-brand-mutedDark">
+                      Puertos de Salida · Contenedores 40 pies Reefer
                     </div>
                   </button>
 
-                  <!-- Paso 2 -->
                   <button
                     type="button"
                     data-route-step="1"
                     data-active="false"
-                    class="route-step-btn relative w-full text-left rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition-all duration-200 hover:border-brand-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
+                    class="route-step-btn relative w-full text-left rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition-colors duration-200 hover:border-brand-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
                   >
                     <span
                       aria-hidden="true"
-                      class="route-step-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 bg-brand-abyss absolute -left-[22px] top-1/2 -translate-y-1/2 transition-all duration-200"
+                      class="route-step-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 bg-brand-forest absolute -left-[22px] top-1/2 -translate-y-1/2 transition-all duration-200"
                     ></span>
                     <div class="flex items-center justify-between gap-2">
-                      <span data-i18n="logistics.step2Title" class="font-display font-bold uppercase text-xl text-brand-ink">
+                      <span data-i18n="logistics.step2Title" class="font-display font-bold uppercase text-xl text-brand-inkDark">
                         Europa
                       </span>
                       <span data-i18n="logistics.step2Time" class="text-[13px] font-semibold text-brand-gold">
                         19 a 28 días
                       </span>
                     </div>
-                    <div data-i18n="logistics.step2Sub" class="mt-0.5 text-sm text-brand-muted">
-                      Tránsito directo con atmósfera controlada
+                    <div data-i18n="logistics.step2Sub" class="mt-0.5 text-sm text-brand-mutedDark">
+                      Europa Central y Occidental · Atmósfera controlada
                     </div>
                   </button>
 
-                  <!-- Paso 3 -->
                   <button
                     type="button"
                     data-route-step="2"
                     data-active="false"
-                    class="route-step-btn relative w-full text-left rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition-all duration-200 hover:border-brand-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
+                    class="route-step-btn relative w-full text-left rounded-2xl border border-white/10 bg-white/5 px-5 py-4 transition-colors duration-200 hover:border-brand-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
                   >
                     <span
                       aria-hidden="true"
-                      class="route-step-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 bg-brand-abyss absolute -left-[22px] top-1/2 -translate-y-1/2 transition-all duration-200"
+                      class="route-step-dot w-3.5 h-3.5 rounded-full border-2 border-white/40 bg-brand-forest absolute -left-[22px] top-1/2 -translate-y-1/2 transition-all duration-200"
                     ></span>
                     <div class="flex items-center justify-between gap-2">
-                      <span data-i18n="logistics.step3Title" class="font-display font-bold uppercase text-xl text-brand-ink">
+                      <span data-i18n="logistics.step3Title" class="font-display font-bold uppercase text-xl text-brand-inkDark">
                         Asia
                       </span>
                       <span data-i18n="logistics.step3Time" class="text-[13px] font-semibold text-brand-gold">
                         40 días
                       </span>
                     </div>
-                    <div data-i18n="logistics.step3Sub" class="mt-0.5 text-sm text-brand-muted">
-                      China, Japón, Tailandia
+                    <div data-i18n="logistics.step3Sub" class="mt-0.5 text-sm text-brand-mutedDark">
+                      China, Japón y Tailandia
                     </div>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- Derecha: Grandes textos narrativos que aparecen y desaparecen con el scroll -->
+            <!-- Columna Derecha: Capítulos de texto -->
             <div class="lg:col-span-7">
-              <div id="logistics-chapters" class="flex flex-col gap-6">
+              <div id="logistics-chapters" class="flex flex-col">
                 <!-- Capítulo 1 -->
                 <article
                   data-log-chapter="0"
-                  class="flex flex-col justify-center bg-white/5 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border border-white/10 lg:border-0 rounded-3xl p-7 sm:p-9 lg:p-0"
+                  data-chapter-active="true"
+                  class="flex flex-col justify-center bg-white/5 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border border-white/10 lg:border-0 rounded-3xl p-6 sm:p-9 lg:p-0"
                 >
-                  <div class="flex flex-wrap gap-3 mb-4">
-                    <span class="bg-brand-gold text-brand-abyss font-display font-bold uppercase text-sm px-4 py-1.5 rounded-full">
-                      Incoterm: FOB
+                  <div class="flex flex-wrap gap-2.5 mb-4">
+                    <span class="bg-brand-gold text-brand-forest font-display font-bold uppercase text-sm px-4 py-1.5 rounded-full">
+                      FOB — Free On Board
                     </span>
-                    <span data-i18n="logistics.ch1Pill" class="bg-white/10 backdrop-blur-md border border-white/15 text-brand-ink font-medium text-sm px-4 py-1.5 rounded-full">
-                      Contenedores: 40 pies Reefer
+                    <span data-i18n="logistics.ch1Pill" class="bg-white/10 backdrop-blur-md border border-white/15 text-brand-inkDark font-medium text-sm px-4 py-1.5 rounded-full">
+                      Contenedores 40 pies Reefer
                     </span>
                   </div>
                   <h3
                     data-i18n="logistics.ch1Title"
-                    class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.96] text-[clamp(1.85rem,4.4vw,4rem)]"
+                    class="font-display font-bold uppercase text-brand-inkDark tracking-[-0.02em] leading-[0.96] text-[clamp(2rem,4.4vw,4rem)]"
                   >
                     PUERTOS CALLAO Y CHANCAY
                   </h3>
                   <p
                     data-i18n="logistics.ch1Body"
-                    class="mt-4 max-w-[50ch] font-sans text-base sm:text-lg lg:text-xl leading-[1.65] text-brand-muted"
+                    class="mt-4 max-w-[50ch] font-sans text-base sm:text-lg lg:text-xl leading-[1.65] text-brand-mutedDark"
                   >
-                    Operamos embarques semanales bajo término FOB en contenedores refrigerados de 40 pies, asegurando trazabilidad y cadena de frío ininterrumpida desde nuestras empacadoras hasta cubierta.
+                    Operamos embarques semanales bajo término FOB — Free On Board — en contenedores de 40 pies Reefer con atmósfera controlada, asegurando trazabilidad desde nuestras empacadoras hasta cubierta en Perú.
                   </p>
                 </article>
 
                 <!-- Capítulo 2 -->
                 <article
                   data-log-chapter="1"
-                  class="flex flex-col justify-center bg-white/5 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border border-white/10 lg:border-0 rounded-3xl p-7 sm:p-9 lg:p-0"
+                  data-chapter-active="false"
+                  class="flex flex-col justify-center bg-white/5 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border border-white/10 lg:border-0 rounded-3xl p-6 sm:p-9 lg:p-0"
                 >
-                  <div class="flex flex-wrap gap-3 mb-4">
-                    <span data-i18n="logistics.ch2Pill" class="bg-brand-gold text-brand-abyss font-display font-bold uppercase text-sm px-4 py-1.5 rounded-full">
-                      TRÁNSITO: 19 A 28 DÍAS
+                  <div class="flex flex-wrap gap-2.5 mb-4">
+                    <span data-i18n="logistics.ch2Pill" class="bg-brand-gold text-brand-forest font-display font-bold uppercase text-sm px-4 py-1.5 rounded-full">
+                      TRÁNSITO · 19 A 28 DÍAS
                     </span>
                   </div>
                   <h3
                     data-i18n="logistics.ch2Title"
-                    class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.96] text-[clamp(1.85rem,4.4vw,4rem)]"
+                    class="font-display font-bold uppercase text-brand-inkDark tracking-[-0.02em] leading-[0.96] text-[clamp(2rem,4.4vw,4rem)]"
                   >
                     RUTA DIRECTA A EUROPA
                   </h3>
                   <p
                     data-i18n="logistics.ch2Body"
-                    class="mt-4 max-w-[50ch] font-sans text-base sm:text-lg lg:text-xl leading-[1.65] text-brand-muted"
+                    class="mt-4 max-w-[50ch] font-sans text-base sm:text-lg lg:text-xl leading-[1.65] text-brand-mutedDark"
                   >
-                    Conexión marítima optimizada hacia los principales puertos europeos en 19 a 28 días, preservando la firmeza, materia seca y vida de anaquel exigida por los supermercados del continente.
+                    Conexión marítima optimizada hacia Europa Central y Occidental en 19 a 28 días, preservando la firmeza, materia seca y vida de anaquel exigida por los supermercados del continente.
                   </p>
                 </article>
 
                 <!-- Capítulo 3 -->
                 <article
                   data-log-chapter="2"
-                  class="flex flex-col justify-center bg-white/5 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border border-white/10 lg:border-0 rounded-3xl p-7 sm:p-9 lg:p-0"
+                  data-chapter-active="false"
+                  class="flex flex-col justify-center bg-white/5 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none border border-white/10 lg:border-0 rounded-3xl p-6 sm:p-9 lg:p-0"
                 >
-                  <div class="flex flex-wrap gap-3 mb-4">
-                    <span data-i18n="logistics.ch3Pill" class="bg-brand-gold text-brand-abyss font-display font-bold uppercase text-sm px-4 py-1.5 rounded-full">
-                      TRÁNSITO: 40 DÍAS
+                  <div class="flex flex-wrap gap-2.5 mb-4">
+                    <span data-i18n="logistics.ch3Pill" class="bg-brand-gold text-brand-forest font-display font-bold uppercase text-sm px-4 py-1.5 rounded-full">
+                      TRÁNSITO · 40 DÍAS
                     </span>
-                    <span data-i18n="logistics.ch3Markets" class="bg-white/10 backdrop-blur-md border border-white/15 text-brand-ink font-medium text-sm px-4 py-1.5 rounded-full">
+                    <span data-i18n="logistics.ch3Markets" class="bg-white/10 backdrop-blur-md border border-white/15 text-brand-inkDark font-medium text-sm px-4 py-1.5 rounded-full">
                       China · Japón · Tailandia
                     </span>
                   </div>
                   <h3
                     data-i18n="logistics.ch3Title"
-                    class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.96] text-[clamp(1.85rem,4.4vw,4rem)]"
+                    class="font-display font-bold uppercase text-brand-inkDark tracking-[-0.02em] leading-[0.96] text-[clamp(2rem,4.4vw,4rem)]"
                   >
                     DESTINOS EN ASIA
                   </h3>
                   <p
                     data-i18n="logistics.ch3Body"
-                    class="mt-4 max-w-[50ch] font-sans text-base sm:text-lg lg:text-xl leading-[1.65] text-brand-muted"
+                    class="mt-4 max-w-[50ch] font-sans text-base sm:text-lg lg:text-xl leading-[1.65] text-brand-mutedDark"
                   >
                     Cobertura transpacífica hacia China, Japón y Tailandia en 40 días con atmósfera controlada, garantizando maduración uniforme en destino final.
                   </p>
@@ -1329,147 +1530,108 @@
       </div>
     </section>
 
-    <!-- ==================== CONTACTO (BENTO GRID + GLASSMORPHISM) ==================== -->
+    <!-- ==================== SECCIÓN 5: CONTACTO — MARFIL CÁLIDO #F5F4EE ==================== -->
     <section
       id="contacto"
-      class="relative bg-brand-dark bg-dot-matrix py-24 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
+      class="relative bg-brand-ivory bg-dot-light py-20 sm:py-28 lg:py-36 scroll-mt-20 overflow-hidden"
     >
-      <!-- Resplandor dorado detrás del formulario flotante -->
-      <div
-        aria-hidden="true"
-        class="absolute right-0 top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-brand-gold/10 blur-[120px] pointer-events-none"
-      ></div>
-
-      <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          <!-- Columna Izquierda: Bento Grid de Contacto + Mapa Line-Art de Sudamérica -->
-          <div class="lg:col-span-5 relative flex flex-col justify-between gap-6" data-gsap-reveal>
-            <!-- Fondo visual sutil: Mapa line-art de Sudamérica con nodo en Perú -->
+          <!-- Columna Izquierda: Accesos directos primero en móvil -->
+          <div class="lg:col-span-5 relative flex flex-col justify-between gap-6">
+            <!-- Mapa line-art de Sudamérica discreto sobre fondo claro -->
             <svg
               aria-hidden="true"
               viewBox="0 0 420 520"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              class="absolute -left-10 -top-6 w-[430px] sm:w-[490px] h-auto pointer-events-none select-none opacity-[0.16]"
+              class="absolute -left-10 -top-6 w-[430px] sm:w-[490px] h-auto pointer-events-none select-none opacity-[0.11]"
             >
-              <!-- Cuadrícula cartográfica sutil -->
-              <line x1="20" y1="140" x2="400" y2="140" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 6" />
-              <line x1="20" y1="260" x2="400" y2="260" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 6" />
-              <line x1="20" y1="380" x2="400" y2="380" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 6" />
-              <line x1="120" y1="20" x2="120" y2="500" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 6" />
-              <line x1="250" y1="20" x2="250" y2="500" stroke="#F5A623" stroke-width="0.6" stroke-dasharray="4 6" />
-
-              <!-- Contorno estilizado line-art de Sudamérica -->
+              <line x1="20" y1="140" x2="400" y2="140" stroke="#122117" stroke-width="0.6" stroke-dasharray="4 6" />
+              <line x1="20" y1="260" x2="400" y2="260" stroke="#122117" stroke-width="0.6" stroke-dasharray="4 6" />
+              <line x1="20" y1="380" x2="400" y2="380" stroke="#122117" stroke-width="0.6" stroke-dasharray="4 6" />
+              <line x1="120" y1="20" x2="120" y2="500" stroke="#122117" stroke-width="0.6" stroke-dasharray="4 6" />
+              <line x1="250" y1="20" x2="250" y2="500" stroke="#122117" stroke-width="0.6" stroke-dasharray="4 6" />
               <path
                 d="M118 44L154 26L205 32L244 58L298 92L346 130L376 174L362 224L324 270L288 318L244 374L214 434L194 484L172 478L164 432L152 368L142 308L116 254L82 204L68 156L84 114L104 76L118 44Z"
-                stroke="#F5A623"
-                stroke-width="1.5"
+                stroke="#122117"
+                stroke-width="1.6"
                 stroke-linejoin="round"
               />
-              <!-- Trazo costero / Cordillera de los Andes -->
-              <path
-                d="M108 86L96 144L92 192L118 246L148 312L166 404"
-                stroke="#F6F8F6"
-                stroke-width="0.9"
-                stroke-dasharray="3 4"
-                opacity="0.7"
-              />
-              <!-- Arcos de exportación desde Perú hacia Europa y Asia -->
-              <path d="M96 184C175 110 278 86 384 62" stroke="#F5A623" stroke-width="1.2" stroke-dasharray="5 5" />
-              <path d="M96 184C52 162 26 146 8 134" stroke="#F5A623" stroke-width="1.2" stroke-dasharray="5 5" />
-              <!-- Nodo Perú (Áncash / La Libertad) -->
-              <circle cx="96" cy="184" r="14" stroke="#F5A623" stroke-width="1" opacity="0.6" />
+              <path d="M96 184C175 110 278 86 384 62" stroke="#F5A623" stroke-width="1.4" stroke-dasharray="5 5" />
+              <path d="M96 184C52 162 26 146 8 134" stroke="#F5A623" stroke-width="1.4" stroke-dasharray="5 5" />
+              <circle cx="96" cy="184" r="14" stroke="#F5A623" stroke-width="1.4" />
               <circle cx="96" cy="184" r="5" fill="#F5A623" />
             </svg>
 
             <div class="relative z-10">
               <h2
                 data-i18n="contact.title"
-                class="font-display font-bold uppercase text-brand-ink tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
+                class="font-display font-bold uppercase text-brand-inkLight tracking-[-0.02em] leading-[0.98] text-[clamp(2.25rem,4.5vw,3.75rem)]"
               >
                 HABLEMOS DE NEGOCIOS
               </h2>
 
               <p
                 data-i18n="contact.subtitle"
-                class="mt-4 font-sans text-base sm:text-lg leading-[1.65] text-brand-muted max-w-[44ch]"
+                class="mt-4 font-sans text-base sm:text-lg leading-[1.65] text-brand-mutedLight max-w-[44ch]"
               >
                 Coordinamos envíos de palta Hass y Fuerte por contenedor para importadores y distribuidores en Europa y Asia. Contáctanos directamente para cotizaciones y programas de campaña.
               </p>
             </div>
 
-            <!-- Bento Grid de tarjetas de contacto -->
+            <!-- Bento Grid de canales directos -->
             <div class="relative z-10 flex flex-col gap-4">
-              <!-- Tarjeta 1 (Destacada): WhatsApp con botón dorado -->
-              <div class="bento-card rounded-3xl bg-white/5 backdrop-blur-md border border-brand-gold/45 p-6 flex flex-col gap-4">
+              <!-- Tarjeta destacada WhatsApp en verde bosque oscuro con botón dorado -->
+              <div class="rounded-3xl bg-brand-forest p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-gold/15 border border-brand-gold/35 flex items-center justify-center text-brand-gold">
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
+                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-gold">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.84 11.84 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z" />
                     </svg>
                   </div>
                   <div>
-                    <div data-i18n="contact.waLabel" class="font-display font-bold uppercase text-lg tracking-wide text-brand-ink leading-tight">
+                    <div data-i18n="contact.waLabel" class="font-display font-bold uppercase text-lg tracking-wide text-brand-inkDark leading-tight">
                       Atención Comercial Directa
                     </div>
-                    <div data-i18n="contact.waSub" class="text-[13px] text-brand-muted">
+                    <div data-i18n="contact.waSub" class="text-[13px] text-brand-mutedDark">
                       Cotizaciones FOB y programas de campaña
                     </div>
                   </div>
                 </div>
 
                 <a
+                  id="whatsapp-direct-link"
                   href="https://wa.me/51993513420"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group w-full inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover text-brand-abyss font-bold text-sm sm:text-base px-6 py-3.5 rounded-full transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+                  class="group w-full inline-flex items-center justify-center gap-2.5 bg-brand-gold hover:bg-brand-goldHover text-brand-forest font-bold text-[13px] sm:text-base text-center px-4 sm:px-6 py-3.5 rounded-full transition-colors duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
                 >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
+                  <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.84 11.84 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z" />
                   </svg>
-                  <span data-i18n="contact.whatsapp">Chatear por WhatsApp: +51 993 513 420</span>
+                  <span data-i18n="contact.whatsapp">Chatear por WhatsApp · +51 993 513 420</span>
                 </a>
               </div>
 
-              <!-- Tarjeta 2: Correo Corporativo -->
+              <!-- Tarjeta Correo Corporativo -->
               <a
+                id="email-direct-link"
                 href="mailto:corporacionsoldemar@gmail.com"
-                class="bento-card group flex items-center justify-between gap-4 p-5 sm:p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl"
+                class="group flex items-center justify-between gap-4 p-5 sm:p-6 bg-brand-ivoryCard border border-brand-inkLight/12 hover:border-brand-gold rounded-3xl transition-colors duration-200"
               >
                 <div class="flex items-center gap-4 min-w-0">
-                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#F5A623"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
+                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-forest text-brand-gold flex items-center justify-center">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
                       <path d="M3 6.5l9 6.5 9-6.5" />
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <div data-i18n="contact.emailLabel" class="text-[13px] font-medium text-brand-gold">
+                    <div data-i18n="contact.emailLabel" class="text-[13px] font-semibold text-brand-goldHover">
                       Correo Corporativo
                     </div>
-                    <div class="mt-0.5 font-sans text-sm sm:text-base font-medium text-brand-ink group-hover:text-brand-gold transition-colors truncate">
+                    <div id="email-direct-text" class="mt-0.5 font-sans text-[12px] sm:text-base font-semibold text-brand-inkLight group-hover:text-brand-goldHover transition-colors whitespace-nowrap">
                       corporacionsoldemar@gmail.com
                     </div>
                   </div>
@@ -1484,41 +1646,32 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
-                  class="shrink-0 text-brand-muted group-hover:text-brand-gold transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  class="shrink-0 text-brand-mutedLight group-hover:text-brand-inkLight transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 >
                   <line x1="7" y1="17" x2="17" y2="7" />
                   <polyline points="7 7 17 7 17 17" />
                 </svg>
               </a>
 
-              <!-- Tarjeta 3: Redes Sociales (Facebook) -->
+              <!-- Tarjeta Facebook Oficial -->
               <a
-                href="https://www.facebook.com/"
+                id="facebook-direct-link"
+                href="https://www.facebook.com/profile.php?id=100076125525200&mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="bento-card group flex items-center justify-between gap-4 p-5 sm:p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl"
+                class="group flex items-center justify-between gap-4 p-5 sm:p-6 bg-brand-ivoryCard border border-brand-inkLight/12 hover:border-brand-gold rounded-3xl transition-colors duration-200"
               >
                 <div class="flex items-center gap-4 min-w-0">
-                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-gold/12 border border-brand-gold/30 flex items-center justify-center">
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#F5A623"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
+                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-forest text-brand-gold flex items-center justify-center">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <div data-i18n="contact.socialLabel" class="text-[13px] font-medium text-brand-gold">
+                    <div data-i18n="contact.socialLabel" class="text-[13px] font-semibold text-brand-goldHover">
                       Redes Sociales
                     </div>
-                    <div data-i18n="contact.facebookText" class="mt-0.5 font-sans text-sm sm:text-base font-medium text-brand-ink group-hover:text-brand-gold transition-colors truncate">
+                    <div data-i18n="contact.facebookText" class="mt-0.5 font-sans text-[13px] sm:text-base font-semibold text-brand-inkLight group-hover:text-brand-goldHover transition-colors">
                       Corporación SOLDERMAR en Facebook
                     </div>
                   </div>
@@ -1533,27 +1686,54 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
-                  class="shrink-0 text-brand-muted group-hover:text-brand-gold transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  class="shrink-0 text-brand-mutedLight group-hover:text-brand-inkLight transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 >
                   <line x1="7" y1="17" x2="17" y2="7" />
                   <polyline points="7 7 17 7 17 17" />
                 </svg>
               </a>
+
+              <!-- LINKEDIN CORPORATIVO PREPARADO PARA ACTIVACIÓN FUTURA:
+                   Descomentar este bloque cuando Corporación SOLDERMAR cree su página oficial en LinkedIn y actualizar href.
+              <a
+                id="linkedin-direct-link"
+                href="https://www.linkedin.com/company/corporacion-soldemar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-4 p-5 sm:p-6 bg-brand-ivoryCard border border-brand-inkLight/12 hover:border-brand-gold rounded-3xl transition-colors duration-200"
+              >
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-forest text-brand-gold flex items-center justify-center">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-semibold text-brand-goldHover">LinkedIn B2B</div>
+                    <div class="mt-0.5 font-sans text-sm sm:text-base font-semibold text-brand-inkLight truncate">
+                      Corporación SOLDERMAR en LinkedIn
+                    </div>
+                  </div>
+                </div>
+              </a>
+              -->
             </div>
           </div>
 
-          <!-- Columna Derecha: Formulario flotante Glassmorphism -->
-          <div class="lg:col-span-7 flex" data-gsap-reveal>
-            <div class="w-full h-full flex flex-col justify-center rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-7 sm:p-10 shadow-[0_32px_80px_rgba(0,0,0,0.55)]">
-              <!-- IMPORTANTE: Reemplazar 'placeholder' con el ID real de Formspree -->
-              <form id="contact-form" action="https://formspree.io/f/placeholder" method="POST" class="space-y-5">
+          <!-- Columna Derecha: Formulario limpio de alto contraste sobre fondo claro -->
+          <div class="lg:col-span-7 flex">
+            <div class="w-full h-full flex flex-col justify-center rounded-3xl bg-white border border-brand-inkLight/12 p-6 sm:p-10 shadow-[0_24px_60px_rgba(11,23,16,0.08)]">
+              <!-- IMPORTANTE: Reemplazar 'REEMPLAZAR_CON_ID' con el ID real de Formspree -->
+              <form id="contact-form" action="https://formspree.io/f/REEMPLAZAR_CON_ID" method="POST" class="space-y-5">
                 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
                       for="contact-name"
                       data-i18n="contact.form.nameLabel"
-                      class="block text-sm font-medium text-brand-ink mb-2"
+                      class="block text-sm font-semibold text-brand-inkLight mb-2"
                     >
                       Nombre
                     </label>
@@ -1565,7 +1745,7 @@
                       required
                       data-i18n-placeholder="contact.form.namePlaceholder"
                       placeholder="Tu nombre completo"
-                      class="w-full bg-brand-abyss/75 border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                      class="w-full bg-brand-ivory border border-brand-inkLight/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-inkLight placeholder:text-brand-mutedLight/70 transition-all duration-150"
                     />
                   </div>
 
@@ -1573,7 +1753,7 @@
                     <label
                       for="contact-company"
                       data-i18n="contact.form.companyLabel"
-                      class="block text-sm font-medium text-brand-ink mb-2"
+                      class="block text-sm font-semibold text-brand-inkLight mb-2"
                     >
                       Empresa
                     </label>
@@ -1585,7 +1765,7 @@
                       required
                       data-i18n-placeholder="contact.form.companyPlaceholder"
                       placeholder="Razón social o importadora"
-                      class="w-full bg-brand-abyss/75 border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                      class="w-full bg-brand-ivory border border-brand-inkLight/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-inkLight placeholder:text-brand-mutedLight/70 transition-all duration-150"
                     />
                   </div>
                 </div>
@@ -1595,7 +1775,7 @@
                     <label
                       for="contact-country"
                       data-i18n="contact.form.countryLabel"
-                      class="block text-sm font-medium text-brand-ink mb-2"
+                      class="block text-sm font-semibold text-brand-inkLight mb-2"
                     >
                       País
                     </label>
@@ -1607,7 +1787,7 @@
                       required
                       data-i18n-placeholder="contact.form.countryPlaceholder"
                       placeholder="Ej. Países Bajos, España, China"
-                      class="w-full bg-brand-abyss/75 border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                      class="w-full bg-brand-ivory border border-brand-inkLight/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-inkLight placeholder:text-brand-mutedLight/70 transition-all duration-150"
                     />
                   </div>
 
@@ -1615,7 +1795,7 @@
                     <label
                       for="contact-volume"
                       data-i18n="contact.form.volumeLabel"
-                      class="block text-sm font-medium text-brand-ink mb-2"
+                      class="block text-sm font-semibold text-brand-inkLight mb-2"
                     >
                       Volumen
                     </label>
@@ -1624,8 +1804,8 @@
                       name="volumen"
                       type="text"
                       data-i18n-placeholder="contact.form.volumePlaceholder"
-                      placeholder="Ej. 2 contenedores / semana"
-                      class="w-full bg-brand-abyss/75 border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150"
+                      placeholder="Ej. 2 contenedores por semana"
+                      class="w-full bg-brand-ivory border border-brand-inkLight/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-inkLight placeholder:text-brand-mutedLight/70 transition-all duration-150"
                     />
                   </div>
                 </div>
@@ -1634,7 +1814,7 @@
                   <label
                     for="contact-message"
                     data-i18n="contact.form.messageLabel"
-                    class="block text-sm font-medium text-brand-ink mb-2"
+                    class="block text-sm font-semibold text-brand-inkLight mb-2"
                   >
                     Mensaje
                   </label>
@@ -1644,15 +1824,15 @@
                     rows="4"
                     required
                     data-i18n-placeholder="contact.form.messagePlaceholder"
-                    placeholder="Indícanos variedades (Hass/Fuerte), calibres requeridos y puerto de destino..."
-                    class="w-full bg-brand-abyss/75 border border-white/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/25 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-ink placeholder:text-brand-muted/50 transition-all duration-150 resize-y"
+                    placeholder="Indícanos variedades Hass o Fuerte, calibres requeridos y puerto de destino..."
+                    class="w-full bg-brand-ivory border border-brand-inkLight/15 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 focus:outline-none rounded-2xl px-4 py-3.5 text-brand-inkLight placeholder:text-brand-mutedLight/70 transition-all duration-150 resize-y"
                   ></textarea>
                 </div>
 
                 <button
                   id="contact-submit"
                   type="submit"
-                  class="group w-full inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover disabled:opacity-60 disabled:cursor-not-allowed text-brand-abyss font-semibold text-base sm:text-[1.0625rem] px-8 py-4 rounded-full transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
+                  class="group w-full inline-flex items-center justify-center gap-3 bg-brand-gold hover:bg-brand-goldHover disabled:opacity-60 disabled:cursor-not-allowed text-brand-forest font-bold text-base sm:text-[1.0625rem] px-8 py-4 rounded-full transition-colors duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold"
                 >
                   <span id="contact-submit-text" data-i18n="contact.submit">Enviar Mensaje</span>
                   <svg
@@ -1686,34 +1866,41 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER CORPORATIVO ==================== -->
-  <footer class="bg-brand-abyss py-9">
-    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-brand-muted">
+  <!-- ==================== FOOTER LIMPIO — VERDE BOSQUE #0B1710 ==================== -->
+  <footer class="bg-brand-forest py-10 border-t border-white/10">
+    <div class="max-w-[1380px] mx-auto px-5 sm:px-10 lg:px-14 flex flex-col lg:flex-row items-center justify-between gap-6 text-sm text-brand-mutedDark">
       <a
         href="#inicio"
-        class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold rounded-xl"
-        aria-label="Corporación SOLDERMAR - Inicio"
+        class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold rounded-full"
+        aria-label="Corporación SOLDERMAR — Inicio"
       >
         <img
-          src="assets/logo.png"
+          src="assets/logo.webp"
           alt="Corporación SOLDERMAR Logo"
           loading="lazy"
           decoding="async"
-          class="h-14 w-auto object-contain rounded-xl"
+          class="h-12 w-auto object-contain"
         />
       </a>
-      <div class="text-center">
-        <span data-i18n="footer.copy">© 2026 Corporación SOLDERMAR. Áncash y La Libertad, Perú.</span>
-        <span class="mx-2 text-white/25">•</span>
-        <span class="text-[13px] text-brand-muted/75">Port clip: USDAgov (Public Domain)</span>
+
+      <nav aria-label="Enlaces rápidos del pie de página" class="flex flex-wrap items-center justify-center gap-6">
+        <a href="#inicio" data-i18n="nav.home" class="hover:text-brand-inkDark transition-colors">Inicio</a>
+        <a href="#nosotros" data-i18n="nav.about" class="hover:text-brand-inkDark transition-colors">Nosotros</a>
+        <a href="#producto" data-i18n="nav.product" class="hover:text-brand-inkDark transition-colors">Producto</a>
+        <a href="#logistica" data-i18n="nav.logistics" class="hover:text-brand-inkDark transition-colors">Logística</a>
+        <a href="#contacto" data-i18n="nav.contactLink" class="hover:text-brand-inkDark transition-colors">Contacto</a>
+      </nav>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center">
+        <span data-i18n="footer.copy">© 2026 Corporación SOLDERMAR · Áncash y La Libertad — Perú</span>
+        <a
+          href="#inicio"
+          data-i18n="footer.top"
+          class="text-brand-gold hover:text-brand-goldHover font-semibold transition-colors"
+        >
+          Volver arriba ↑
+        </a>
       </div>
-      <a
-        href="#inicio"
-        data-i18n="footer.top"
-        class="text-brand-gold hover:text-brand-goldHover font-medium transition-colors"
-      >
-        Volver arriba ↑
-      </a>
     </div>
   </footer>
 
@@ -1724,6 +1911,16 @@
 
   <script>
     (() => {
+      // ==================== FUENTE ÚNICA DE CONFIGURACIÓN ====================
+      const SITE_CONFIG = {
+        email: 'corporacionsoldemar@gmail.com',
+        whatsappNumber: '51993513420',
+        whatsappDisplay: '+51 993 513 420',
+        facebookUrl: 'https://www.facebook.com/profile.php?id=100076125525200&mibextid=wwXIfr',
+        // linkedinUrl: 'https://www.linkedin.com/company/corporacion-soldemar',
+        formspreeEndpoint: 'https://formspree.io/f/REEMPLAZAR_CON_ID',
+      };
+
       const TRANSLATIONS = {
         es: {
           'a11y.skip': 'Saltar al contenido principal',
@@ -1739,58 +1936,62 @@
             'Especialistas en exportación de Paltas Hass y Fuerte desde los valles de Áncash y La Libertad hacia Europa y Asia.',
           'hero.cta': 'Ver Productos',
           'hero.secondaryCta': 'Logística Global',
-          'hero.chipSub': 'Calibres 12 – 32',
-          'hero.marquee': 'EXPORTACIÓN DE PALTA HASS • CALIDAD PREMIUM • ÁNCASH Y LA LIBERTAD •',
+          'hero.chipSub': 'Calibres 12 — 32',
+          'hero.marquee': 'EXPORTACIÓN DE PALTA HASS · CALIDAD PREMIUM · ÁNCASH Y LA LIBERTAD ·',
           'about.stat1Label': 'Contenedores / Semana',
           'about.stat2Label': 'Desde 2022',
           'about.title': 'NUESTRA HISTORIA',
           'about.body':
-            'Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio estratégico para el abastecimiento de palta Hass y Fuerte de exportación. A pesar de nuestra juventud, nuestro equipo cuenta con amplia experiencia, conectando la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.',
+            'Fundada en 2022, Corporación SOLDERMAR nace de la pasión por la agricultura peruana. Con presencia estratégica en las regiones de Áncash y La Libertad, nos hemos consolidado como un socio confiable para el abastecimiento de palta Hass y Fuerte de exportación. Respaldados por un equipo con amplia experiencia en agroexportación, conectamos la calidad de nuestro suelo directamente con los mercados más exigentes del mundo.',
           'about.missionTitle': 'NUESTRA MISIÓN',
           'about.missionBody':
             'Proveer paltas de exportación de la más alta calidad, garantizando frescura, calibres exactos y un abastecimiento constante hacia Europa y Asia.',
           'product.title': 'NUESTRA PALTA',
           'product.subtitle':
             'Calidad y volumen garantizado para los mercados más exigentes.',
+          'product.card1Badge': 'HASS & FUERTE · CONVENCIONAL',
           'product.card1Title': 'Variedades',
           'product.card1Body':
-            'Hass y Fuerte. Las variedades preferidas a nivel mundial por su sabor y textura.',
+            'Hass y Fuerte — cultivo convencional de alto rendimiento, preferido a nivel mundial por su sabor y textura.',
           'product.card2Title': 'Calibres',
           'product.card2Body':
-            'Del 12 al 32. Adaptables a los requerimientos exactos de cada cliente.',
+            'Del 12 al 32 — adaptables a los requerimientos exactos de cada cliente.',
           'product.card3Badge': '365 DÍAS',
           'product.card3Title': 'Cosecha',
           'product.card3Body':
-            'Disponibilidad todo el año. Abastecimiento continuo según temporada de cosecha.',
+            'Disponibilidad todo el año — abastecimiento continuo según temporada de cosecha.',
           'product.card4Title': 'Zonas',
           'product.card4Body':
-            'Valles de Pomabamba y Sánchez Carrión (Áncash), y provincia de Virú (La Libertad).',
+            'Valles de Pomabamba en Áncash, junto a Sánchez Carrión y Virú en La Libertad.',
           'product.card5Title': 'Empaque',
           'product.card5Body':
-            'Cartones de 4 kg. Diseñados para máxima protección y optimización de transporte.',
+            'Cartones de 4 kg — diseñados para máxima protección y optimización de transporte.',
           'product.card6Badge': '60 / SEM',
           'product.card6Title': 'Capacidad',
           'product.card6Body':
             'Hasta 60 contenedores por semana durante los picos de producción.',
           'product.cta': 'Solicitar Cotización',
           'logistics.title': 'LOGÍSTICA GLOBAL',
+          'logistics.pill1': '01 Callao',
+          'logistics.pill2': '02 Europa',
+          'logistics.pill3': '03 Asia',
           'logistics.step1Title': 'Callao y Chancay',
-          'logistics.step1Sub': 'Puertos de Salida · Contenedores 40 pies',
+          'logistics.step1Sub': 'Puertos de Salida · Contenedores 40 pies Reefer',
           'logistics.step2Title': 'Europa',
           'logistics.step2Time': '19 a 28 días',
-          'logistics.step2Sub': 'Tránsito directo con atmósfera controlada',
+          'logistics.step2Sub': 'Europa Central y Occidental · Atmósfera controlada',
           'logistics.step3Title': 'Asia',
           'logistics.step3Time': '40 días',
-          'logistics.step3Sub': 'China, Japón, Tailandia',
-          'logistics.ch1Pill': 'Contenedores: 40 pies Reefer',
+          'logistics.step3Sub': 'China, Japón y Tailandia',
+          'logistics.ch1Pill': 'Contenedores 40 pies Reefer',
           'logistics.ch1Title': 'PUERTOS CALLAO Y CHANCAY',
           'logistics.ch1Body':
-            'Operamos embarques semanales bajo término FOB en contenedores refrigerados de 40 pies, asegurando trazabilidad y cadena de frío ininterrumpida desde nuestras empacadoras hasta cubierta.',
-          'logistics.ch2Pill': 'TRÁNSITO: 19 A 28 DÍAS',
+            'Operamos embarques semanales bajo término FOB — Free On Board — en contenedores de 40 pies Reefer con atmósfera controlada, asegurando trazabilidad desde nuestras empacadoras hasta cubierta en Perú.',
+          'logistics.ch2Pill': 'TRÁNSITO · 19 A 28 DÍAS',
           'logistics.ch2Title': 'RUTA DIRECTA A EUROPA',
           'logistics.ch2Body':
-            'Conexión marítima optimizada hacia los principales puertos europeos en 19 a 28 días, preservando la firmeza, materia seca y vida de anaquel exigida por los supermercados del continente.',
-          'logistics.ch3Pill': 'TRÁNSITO: 40 DÍAS',
+            'Conexión marítima optimizada hacia Europa Central y Occidental en 19 a 28 días, preservando la firmeza, materia seca y vida de anaquel exigida por los supermercados del continente.',
+          'logistics.ch3Pill': 'TRÁNSITO · 40 DÍAS',
           'logistics.ch3Markets': 'China · Japón · Tailandia',
           'logistics.ch3Title': 'DESTINOS EN ASIA',
           'logistics.ch3Body':
@@ -1800,7 +2001,7 @@
             'Coordinamos envíos de palta Hass y Fuerte por contenedor para importadores y distribuidores en Europa y Asia. Contáctanos directamente para cotizaciones y programas de campaña.',
           'contact.waLabel': 'Atención Comercial Directa',
           'contact.waSub': 'Cotizaciones FOB y programas de campaña',
-          'contact.whatsapp': 'Chatear por WhatsApp: +51 993 513 420',
+          'contact.whatsapp': `Chatear por WhatsApp · ${SITE_CONFIG.whatsappDisplay}`,
           'contact.emailLabel': 'Correo Corporativo',
           'contact.socialLabel': 'Redes Sociales',
           'contact.facebookText': 'Corporación SOLDERMAR en Facebook',
@@ -1811,17 +2012,17 @@
           'contact.form.countryLabel': 'País',
           'contact.form.countryPlaceholder': 'Ej. Países Bajos, España, China',
           'contact.form.volumeLabel': 'Volumen',
-          'contact.form.volumePlaceholder': 'Ej. 2 contenedores / semana',
+          'contact.form.volumePlaceholder': 'Ej. 2 contenedores por semana',
           'contact.form.messageLabel': 'Mensaje',
           'contact.form.messagePlaceholder':
-            'Indícanos variedades (Hass/Fuerte), calibres requeridos y puerto de destino...',
+            'Indícanos variedades Hass o Fuerte, calibres requeridos y puerto de destino...',
           'contact.submit': 'Enviar Mensaje',
           'contact.sending': 'Enviando...',
           'contact.success':
             '¡Mensaje enviado con éxito! Nuestro equipo comercial responderá a la brevedad.',
           'contact.error':
-            'No se pudo enviar el mensaje. Verifica tu conexión o escríbenos directamente por WhatsApp.',
-          'footer.copy': '© 2026 Corporación SOLDERMAR. Áncash y La Libertad, Perú.',
+            `No se pudo enviar el mensaje. Verifica tu conexión o escríbenos por WhatsApp al ${SITE_CONFIG.whatsappDisplay}.`,
+          'footer.copy': '© 2026 Corporación SOLDERMAR · Áncash y La Libertad — Perú',
           'footer.top': 'Volver arriba ↑',
         },
         en: {
@@ -1835,61 +2036,65 @@
           'hero.titleLine1': 'PERUVIAN QUALITY',
           'hero.titleLine2': 'CROSSING BORDERS',
           'hero.subtitle':
-            'Specialists in exporting Hass and Fuerte avocados from the valleys of Áncash and La Libertad to Europe and Asia.',
+            'Specialists in exporting Hass and Fuerte avocados from the valleys of Ancash and La Libertad to Europe and Asia.',
           'hero.cta': 'View Products',
           'hero.secondaryCta': 'Global Logistics',
-          'hero.chipSub': 'Sizes 12 – 32',
-          'hero.marquee': 'HASS AVOCADO EXPORT • PREMIUM QUALITY • ÁNCASH & LA LIBERTAD •',
+          'hero.chipSub': 'Sizes 12 — 32',
+          'hero.marquee': 'HASS AVOCADO EXPORT · PREMIUM QUALITY · ANCASH & LA LIBERTAD ·',
           'about.stat1Label': 'Containers / Week',
           'about.stat2Label': 'Since 2022',
           'about.title': 'OUR STORY',
           'about.body':
-            'Founded in 2022, Corporación SOLDERMAR was born from a passion for Peruvian agriculture. With operations across Áncash and La Libertad, we have established ourselves as a strategic partner for supplying export-grade Hass and Fuerte avocados. Despite our young age, our team brings extensive industry experience, connecting the richness of our land directly with the most demanding markets worldwide.',
+            "Founded in 2022, Corporacion SOLDERMAR was born from a passion for Peruvian agriculture. With strategic operations in Ancash and La Libertad, we have established ourselves as a reliable partner for export-grade Hass and Fuerte avocados. Backed by a seasoned agro-export team, we connect the richness of our land directly with the world's most demanding markets.",
           'about.missionTitle': 'OUR MISSION',
           'about.missionBody':
-            'To supply export-grade avocados of the highest quality, guaranteeing freshness, exact sizing, and a steady supply to Europe and Asia.',
+            'Provide export-grade avocados of the highest quality, ensuring freshness, exact sizing, and consistent supply to Europe and Asia.',
           'product.title': 'OUR AVOCADOS',
           'product.subtitle':
             'Guaranteed quality and volume for the most demanding international markets.',
+          'product.card1Badge': 'HASS & FUERTE · CONVENTIONAL',
           'product.card1Title': 'Varieties',
           'product.card1Body':
-            'Hass and Fuerte. The world’s preferred varieties for their rich flavor and creamy texture.',
+            'Hass and Fuerte — high-yield conventional farming, globally preferred for rich flavor and creamy texture.',
           'product.card2Title': 'Sizes',
           'product.card2Body':
-            'From 12 to 32. Tailored to the exact specifications of every international buyer.',
+            'From 12 to 32 — tailored to the exact specifications of every international buyer.',
           'product.card3Badge': '365 DAYS',
           'product.card3Title': 'Harvest',
           'product.card3Body':
-            'Year-round availability. Continuous supply aligned with seasonal harvest windows.',
+            'Year-round availability — continuous supply aligned with seasonal harvest windows.',
           'product.card4Title': 'Origins',
           'product.card4Body':
-            'Pomabamba and Sánchez Carrión valleys (Áncash), and Virú province (La Libertad).',
+            'Valleys of Pomabamba in Ancash, alongside Sanchez Carrion and Viru in La Libertad.',
           'product.card5Title': 'Packaging',
           'product.card5Body':
-            '4 kg cartons. Engineered for maximum fruit protection and freight efficiency.',
+            '4 kg cartons — engineered for maximum fruit protection and freight efficiency.',
           'product.card6Badge': '60 / WK',
           'product.card6Title': 'Capacity',
           'product.card6Body':
             'Up to 60 containers per week during peak harvest production.',
           'product.cta': 'Request a Quote',
           'logistics.title': 'GLOBAL LOGISTICS',
+          'logistics.pill1': '01 Callao',
+          'logistics.pill2': '02 Europe',
+          'logistics.pill3': '03 Asia',
           'logistics.step1Title': 'Callao & Chancay',
-          'logistics.step1Sub': 'Departure Ports · 40-ft Containers',
+          'logistics.step1Sub': 'Departure Ports · 40-ft Reefer Containers',
           'logistics.step2Title': 'Europe',
           'logistics.step2Time': '19 to 28 days',
-          'logistics.step2Sub': 'Direct controlled-atmosphere transit',
+          'logistics.step2Sub': 'Central & Western Europe · Controlled Atmosphere',
           'logistics.step3Title': 'Asia',
           'logistics.step3Time': '40 days',
-          'logistics.step3Sub': 'China, Japan, Thailand',
-          'logistics.ch1Pill': 'Containers: 40-ft Reefer',
+          'logistics.step3Sub': 'China, Japan & Thailand',
+          'logistics.ch1Pill': '40-ft Reefer Containers',
           'logistics.ch1Title': 'CALLAO & CHANCAY PORTS',
           'logistics.ch1Body':
-            'We operate weekly FOB shipments in 40-foot refrigerated containers, ensuring full traceability and an unbroken cold chain from packhouse to vessel.',
-          'logistics.ch2Pill': 'TRANSIT: 19 TO 28 DAYS',
+            'We operate weekly FOB — Free On Board — shipments in 40-foot controlled-atmosphere reefer containers, ensuring traceability from our packhouses to vessel deck in Peru.',
+          'logistics.ch2Pill': 'TRANSIT · 19 TO 28 DAYS',
           'logistics.ch2Title': 'DIRECT ROUTE TO EUROPE',
           'logistics.ch2Body':
-            'Optimized maritime transit to leading European ports in 19 to 28 days, preserving dry matter, firmness, and retail shelf life.',
-          'logistics.ch3Pill': 'TRANSIT: 40 DAYS',
+            'Optimized maritime transit to Central and Western Europe in 19 to 28 days, preserving dry matter, firmness, and retail shelf life.',
+          'logistics.ch3Pill': 'TRANSIT · 40 DAYS',
           'logistics.ch3Markets': 'China · Japan · Thailand',
           'logistics.ch3Title': 'STRATEGIC ASIAN DESTINATIONS',
           'logistics.ch3Body':
@@ -1899,7 +2104,7 @@
             'We coordinate container shipments of Hass and Fuerte avocados for importers and distributors across Europe and Asia. Contact us directly for quotes and seasonal programs.',
           'contact.waLabel': 'Direct Commercial Desk',
           'contact.waSub': 'FOB quotes & seasonal supply programs',
-          'contact.whatsapp': 'Chat on WhatsApp: +51 993 513 420',
+          'contact.whatsapp': `Chat on WhatsApp · ${SITE_CONFIG.whatsappDisplay}`,
           'contact.emailLabel': 'Corporate Email',
           'contact.socialLabel': 'Social Media',
           'contact.facebookText': 'Corporación SOLDERMAR on Facebook',
@@ -1910,20 +2115,35 @@
           'contact.form.countryLabel': 'Country',
           'contact.form.countryPlaceholder': 'e.g. Netherlands, Spain, China',
           'contact.form.volumeLabel': 'Volume',
-          'contact.form.volumePlaceholder': 'e.g. 2 containers / week',
+          'contact.form.volumePlaceholder': 'e.g. 2 containers per week',
           'contact.form.messageLabel': 'Message',
           'contact.form.messagePlaceholder':
-            'Tell us your preferred varieties (Hass/Fuerte), sizes, and destination port...',
+            'Tell us preferred Hass or Fuerte varieties, sizes, and destination port...',
           'contact.submit': 'Send Message',
           'contact.sending': 'Sending...',
           'contact.success':
             'Message sent successfully! Our commercial team will get back to you shortly.',
           'contact.error':
-            'Unable to send message. Please check your connection or reach out directly via WhatsApp.',
-          'footer.copy': '© 2026 Corporación SOLDERMAR. Áncash & La Libertad, Peru.',
+            `Unable to send message. Please check your connection or write via WhatsApp at ${SITE_CONFIG.whatsappDisplay}.`,
+          'footer.copy': '© 2026 Corporación SOLDERMAR · Ancash & La Libertad — Peru',
           'footer.top': 'Back to top ↑',
         },
       };
+
+      // Sincronizar enlaces centralizados desde SITE_CONFIG
+      const emailLink = document.getElementById('email-direct-link');
+      const emailText = document.getElementById('email-direct-text');
+      const waLink = document.getElementById('whatsapp-direct-link');
+      const fbLink = document.getElementById('facebook-direct-link');
+      const contactForm = document.getElementById('contact-form');
+
+      if (emailLink && emailText) {
+        emailLink.href = `mailto:${SITE_CONFIG.email}`;
+        emailText.textContent = SITE_CONFIG.email;
+      }
+      if (waLink) waLink.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+      if (fbLink) fbLink.href = SITE_CONFIG.facebookUrl;
+      if (contactForm) contactForm.action = SITE_CONFIG.formspreeEndpoint;
 
       const navbar = document.getElementById('navbar');
       const langButtons = document.querySelectorAll('[data-lang]');
@@ -1933,10 +2153,8 @@
       const navLinks = document.querySelectorAll('[data-nav-link]');
 
       const menuToggle = document.getElementById('menu-toggle');
+      const menuClose = document.getElementById('menu-close');
       const mobileMenu = document.getElementById('mobile-menu');
-      const mobileBackdrop = document.getElementById('mobile-backdrop');
-      const iconMenuOpen = document.getElementById('icon-menu-open');
-      const iconMenuClose = document.getElementById('icon-menu-close');
       const mobileLinks = document.querySelectorAll('[data-mobile-link]');
 
       function setLanguage(lang) {
@@ -1967,9 +2185,9 @@
         langButtons.forEach((btn) => {
           const isActive = btn.getAttribute('data-lang') === lang;
           btn.setAttribute('aria-pressed', String(isActive));
-          btn.classList.toggle('text-brand-abyss', isActive);
-          btn.classList.toggle('text-brand-muted', !isActive);
-          btn.classList.toggle('hover:text-brand-ink', !isActive);
+          btn.classList.toggle('text-brand-forest', isActive);
+          btn.classList.toggle('text-brand-mutedDark', !isActive);
+          btn.classList.toggle('hover:text-brand-inkDark', !isActive);
         });
       }
 
@@ -1979,6 +2197,7 @@
         });
       });
 
+      // Overlay móvil a pantalla completa
       let menuCloseTimer = null;
 
       function toggleMobileMenu(forceOpen) {
@@ -1988,44 +2207,28 @@
             : menuToggle.getAttribute('aria-expanded') !== 'true';
 
         clearTimeout(menuCloseTimer);
-
         menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.setAttribute(
-          'aria-label',
-          isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
-        );
-
-        iconMenuOpen.classList.toggle('hidden', isOpen);
-        iconMenuClose.classList.toggle('hidden', !isOpen);
         document.body.classList.toggle('overflow-hidden', isOpen);
 
         if (isOpen) {
-          mobileBackdrop.classList.remove('hidden');
           mobileMenu.classList.remove('hidden');
           mobileMenu.classList.add('flex');
           mobileMenu.setAttribute('aria-hidden', 'false');
-
           requestAnimationFrame(() => {
             mobileMenu.classList.add('is-open');
-            mobileBackdrop.classList.add('opacity-100');
-            mobileBackdrop.classList.remove('opacity-0', 'pointer-events-none');
           });
         } else {
           mobileMenu.classList.remove('is-open');
           mobileMenu.setAttribute('aria-hidden', 'true');
-          mobileBackdrop.classList.remove('opacity-100');
-          mobileBackdrop.classList.add('opacity-0', 'pointer-events-none');
-
           menuCloseTimer = setTimeout(() => {
-            mobileBackdrop.classList.add('hidden');
             mobileMenu.classList.add('hidden');
             mobileMenu.classList.remove('flex');
           }, 240);
         }
       }
 
-      menuToggle.addEventListener('click', () => toggleMobileMenu());
-      mobileBackdrop.addEventListener('click', () => toggleMobileMenu(false));
+      menuToggle.addEventListener('click', () => toggleMobileMenu(true));
+      if (menuClose) menuClose.addEventListener('click', () => toggleMobileMenu(false));
       mobileLinks.forEach((link) => {
         link.addEventListener('click', () => toggleMobileMenu(false));
       });
@@ -2039,13 +2242,13 @@
 
       function handleScroll() {
         const scrolled = window.scrollY > 20;
-        navbar.classList.toggle('bg-brand-abyss/92', scrolled);
-        navbar.classList.toggle('bg-brand-abyss/75', !scrolled);
+        navbar.classList.toggle('bg-brand-forest/95', scrolled);
+        navbar.classList.toggle('bg-brand-forest/85', !scrolled);
       }
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      // Scroll-spy para enlaces activos del Navbar
+      // Scroll-spy para Navbar
       const sections = document.querySelectorAll('main > section[id]');
       if ('IntersectionObserver' in window && sections.length > 0) {
         const spyObserver = new IntersectionObserver(
@@ -2064,8 +2267,8 @@
                   link.removeAttribute('aria-current');
                 }
 
-                link.classList.toggle('text-brand-ink', isMatch);
-                link.classList.toggle('text-brand-muted', !isMatch);
+                link.classList.toggle('text-brand-inkDark', isMatch);
+                link.classList.toggle('text-brand-mutedDark', !isMatch);
                 if (isMobile) {
                   link.classList.toggle('bg-white/10', isMatch);
                 }
@@ -2078,18 +2281,39 @@
         sections.forEach((section) => spyObserver.observe(section));
       }
 
-      // ==================== LENIS + GSAP SCROLLTRIGGER ====================
+      // Revelado escalonado 80ms para Bento Grid
+      const bentoCards = document.querySelectorAll('.bento-reveal');
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && bentoCards.length > 0) {
+        const bentoObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const idx = Array.from(bentoCards).indexOf(entry.target);
+              entry.target.style.transitionDelay = `${Math.max(0, idx) * 80}ms`;
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        bentoCards.forEach((card) => bentoObserver.observe(card));
+      } else {
+        bentoCards.forEach((card) => card.classList.add('is-revealed'));
+      }
+
+      // ==================== LENIS 1.1s SMOOTH SCROLL ====================
       let lenisInstance = null;
 
       if (!prefersReducedMotion && typeof Lenis === 'function') {
         lenisInstance = new Lenis({
-          lerp: 0.085,
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           smoothWheel: true,
         });
       }
 
-      // Enlaces ancla con desplazamiento suave vía Lenis
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (event) => {
           const href = anchor.getAttribute('href');
@@ -2106,46 +2330,62 @@
         });
       });
 
+      // ==================== LOGÍSTICA GLOBAL 01 / 03 + MAPA + GSAP ====================
       const routeBtns = document.querySelectorAll('[data-route-step]');
       const routeProgressFill = document.getElementById('route-progress-fill');
-      const logisticsCounter = document.getElementById('logistics-counter');
+      const logisticsCounters = document.querySelectorAll('[data-logistics-counter]');
+      const chapterEls = document.querySelectorAll('#logistics-chapters > [data-log-chapter]');
+      const mapLayers = document.querySelectorAll('[data-map-step]');
 
       function setActiveLogisticsStep(stepIndex) {
         const clamped = Math.max(0, Math.min(2, stepIndex));
-        routeBtns.forEach((btn, idx) => {
-          btn.setAttribute('data-active', String(idx === clamped));
+
+        routeBtns.forEach((btn) => {
+          const btnIdx = Number(btn.getAttribute('data-route-step'));
+          btn.setAttribute('data-active', String(btnIdx === clamped));
         });
-        if (logisticsCounter) {
-          logisticsCounter.textContent = `0${clamped + 1} / 03`;
-        }
+
+        logisticsCounters.forEach((counter) => {
+          counter.textContent = `0${clamped + 1} / 03`;
+        });
+
         if (routeProgressFill) {
-          const pct = ((clamped + 1) / 3) * 100;
-          routeProgressFill.style.height = `${pct}%`;
+          const scale = (clamped + 1) / 3;
+          routeProgressFill.style.transform = `scaleY(${scale})`;
+        }
+
+        // Contexto dinámico en mapa SVG
+        mapLayers.forEach((layer) => {
+          const step = Number(layer.getAttribute('data-map-step'));
+          layer.setAttribute('data-map-active', String(step <= clamped));
+        });
+
+        // En < 1024px (pills en móvil o panel en tablet), crossfade suave de 250ms
+        if (window.innerWidth < 1024) {
+          chapterEls.forEach((ch) => {
+            const chIdx = Number(ch.getAttribute('data-log-chapter'));
+            ch.setAttribute('data-chapter-active', String(chIdx === clamped));
+          });
         }
       }
 
       let activeScrollyTrigger = null;
+
       routeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const step = Number(btn.getAttribute('data-route-step')) || 0;
           setActiveLogisticsStep(step);
-          if (activeScrollyTrigger) {
-            const offsets = [0.05, 0.52, 0.94];
+
+          if (activeScrollyTrigger && window.innerWidth >= 1024) {
+            const offsets = [0.1, 0.53, 0.9];
             const targetY =
               activeScrollyTrigger.start +
               (activeScrollyTrigger.end - activeScrollyTrigger.start) * offsets[step];
+
             if (lenisInstance) {
               lenisInstance.scrollTo(targetY);
             } else {
               window.scrollTo({ top: targetY, behavior: 'smooth' });
-            }
-          } else {
-            const targetChapter = document.querySelector(`[data-log-chapter="${step}"]`);
-            if (targetChapter) {
-              targetChapter.scrollIntoView({
-                behavior: prefersReducedMotion ? 'auto' : 'smooth',
-                block: 'center',
-              });
             }
           }
         });
@@ -2163,7 +2403,6 @@
         }
 
         if (!prefersReducedMotion) {
-          // Entrada coreografiada del Hero
           const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
           heroTl
             .from('[data-hero-line]', {
@@ -2182,34 +2421,12 @@
                 clearProps: 'transform,opacity',
               },
               '-=0.45'
-            )
-            .from(
-              '#hero-avocado-float',
-              {
-                opacity: 0,
-                scale: 0.92,
-                y: 24,
-                duration: 0.95,
-                clearProps: 'transform,opacity',
-              },
-              '-=0.7'
             );
 
-          // Flotación continua sutil de la palta en el Hero
-          gsap.to('#hero-avocado-float', {
-            y: -14,
-            rotation: 1.6,
-            duration: 3.4,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-          });
-
-          // Entradas suaves en Nosotros y Contacto
           gsap.utils.toArray('[data-gsap-reveal]').forEach((el) => {
             gsap.from(el, {
               opacity: 0,
-              y: 30,
+              y: 26,
               duration: 0.75,
               ease: 'power3.out',
               clearProps: 'transform,opacity',
@@ -2220,35 +2437,18 @@
               },
             });
           });
-
-          // Entrada escalonada de tarjetas Bento
-          ScrollTrigger.batch('[data-bento-card]', {
-            start: 'top 86%',
-            once: true,
-            onEnter: (batch) => {
-              gsap.from(batch, {
-                opacity: 0,
-                y: 28,
-                duration: 0.7,
-                stagger: 0.08,
-                ease: 'power3.out',
-                clearProps: 'transform,opacity',
-              });
-            },
-          });
-
-          // Scrollytelling pinned en Logística (solo escritorio >= 1024px; en móvil apilado normal)
         }
 
+        // Scrollytelling pinned SOLO en escritorio >= 1024px; en móvil y tablet desactivado
         const mm = gsap.matchMedia();
         mm.add('(min-width: 1024px)', () => {
-          const chapters = gsap.utils.toArray('[data-log-chapter]');
+          const chapters = gsap.utils.toArray('#logistics-chapters > [data-log-chapter]');
           const stage = document.getElementById('logistics-stage');
           if (!stage || chapters.length < 3) return;
 
           stage.classList.add('lg:h-screen', 'lg:py-0');
 
-          const travelY = prefersReducedMotion ? 0 : 20;
+          const travelY = prefersReducedMotion ? 0 : 12;
           gsap.set(chapters[0], { autoAlpha: 1, y: 0, pointerEvents: 'auto' });
           gsap.set([chapters[1], chapters[2]], { autoAlpha: 0, y: travelY, pointerEvents: 'none' });
 
@@ -2257,7 +2457,7 @@
             scrollTrigger: {
               trigger: stage,
               start: 'top top',
-              end: '+=2000',
+              end: '+=1900',
               pin: true,
               scrub: 0.5,
               anticipatePin: 1,
@@ -2295,6 +2495,7 @@
             activeScrollyTrigger = null;
             stage.classList.remove('lg:h-screen', 'lg:py-0');
             gsap.set(chapters, { clearProps: 'all' });
+            setActiveLogisticsStep(0);
           };
         });
 
@@ -2309,8 +2510,7 @@
         requestAnimationFrame(raf);
       }
 
-      // ==================== ENVÍO ASÍNCRONO DEL FORMULARIO (FORMSPREE) ====================
-      const contactForm = document.getElementById('contact-form');
+      // ==================== ENVÍO ASÍNCRONO DEL FORMULARIO ====================
       const contactSubmit = document.getElementById('contact-submit');
       const contactSubmitText = document.getElementById('contact-submit-text');
       const formStatus = document.getElementById('form-status');
@@ -2328,12 +2528,12 @@
 
           formStatus.classList.add('hidden');
           formStatus.classList.remove(
-            'border-[#25D366]/50',
-            'bg-[#25D366]/10',
-            'text-[#7cf2a6]',
-            'border-red-400/50',
-            'bg-red-500/10',
-            'text-red-200'
+            'border-emerald-700/30',
+            'bg-emerald-50',
+            'text-emerald-900',
+            'border-red-700/30',
+            'bg-red-50',
+            'text-red-900'
           );
 
           try {
@@ -2347,7 +2547,7 @@
 
             if (response.ok) {
               formStatus.textContent = dict['contact.success'];
-              formStatus.classList.add('border-[#25D366]/50', 'bg-[#25D366]/10', 'text-[#7cf2a6]');
+              formStatus.classList.add('border-emerald-700/30', 'bg-emerald-50', 'text-emerald-900');
               formStatus.classList.remove('hidden');
               contactForm.reset();
             } else {
@@ -2355,7 +2555,7 @@
             }
           } catch {
             formStatus.textContent = dict['contact.error'];
-            formStatus.classList.add('border-red-400/50', 'bg-red-500/10', 'text-red-200');
+            formStatus.classList.add('border-red-700/30', 'bg-red-50', 'text-red-900');
             formStatus.classList.remove('hidden');
           } finally {
             contactSubmit.disabled = false;
