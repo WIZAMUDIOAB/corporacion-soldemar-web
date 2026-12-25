@@ -1,5 +1,7 @@
 # Corporación SOLDEMAR — Sitio Web Corporativo B2B
 
+**Sitio en producción:** [https://corporacionsoldemar.pages.dev](https://corporacionsoldemar.pages.dev)
+
 Landing page corporativa de agroexportación para **Corporación SOLDEMAR**, especializada en el suministro y exportación de palta Hass y Fuerte desde los valles de **Pomabamba** en Áncash y **Sánchez Carrión y Virú** en La Libertad hacia Europa y Asia.
 
 ---
@@ -80,7 +82,7 @@ Campos incluidos en el formulario:
 
 ## Respaldo en GitHub y Despliegue en Cloudflare Pages con Wrangler
 
-### 1. Subir los cambios a GitHub — `WIZAMUDIOAB/soldemar-web`
+### 1. Subir los cambios a GitHub — `WIZAMUDIOAB/corporacion-soldemar-web`
 
 ```powershell
 git add -A
@@ -104,7 +106,7 @@ Copy-Item -Recurse assets dist/assets
 Configura primero el Account ID de Cloudflare y despliega directamente sobre la rama `main`:
 
 ```powershell
-$env:CLOUDFLARE_ACCOUNT_ID="0e530dea79fce6a8452f081aa2c4cb57"
+$env:CLOUDFLARE_ACCOUNT_ID="<TU_CLOUDFLARE_ACCOUNT_ID>"
 
 # Verificar sesión activa
 npx wrangler whoami
